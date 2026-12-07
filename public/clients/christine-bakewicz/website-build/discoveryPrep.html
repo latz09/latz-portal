@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="robots" content="noindex" />
+		<title>Christine Bakewicz: Discovery Prep | Latz Web Design</title>
+		<link
+			href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,wght@0,300;0,600;0,700;1,300&family=DM+Sans:wght@300;400;500;600&display=swap"
+			rel="stylesheet"
+		/>
+		<style>
+			:root {
+				--sidebar-bg: #0a0a0a;
+				--sidebar-border: rgba(255, 255, 255, 0.06);
+				--header-bg: #0f0f0f;
+				--teal: #18a1ad;
+				--teal-dim: rgba(24, 161, 173, 0.1);
+				--teal-light: #e8f7f8;
+				--white: #ffffff;
+				--off-white: #f9fafb;
+				--gray-50: #f9fafb;
+				--gray-100: #f3f4f6;
+				--gray-200: #e5e7eb;
+				--gray-300: #d1d5db;
+				--gray-400: #9ca3af;
+				--gray-500: #6b7280;
+				--gray-600: #4b5563;
+				--gray-700: #374151;
+				--gray-800: #1f2937;
+				--gray-900: #111827;
+				--text: #111827;
+				--green: #16a34a;
+				--green-light: #f0fdf4;
+				--green-border: #bbf7d0;
+				--orange: #ea580c;
+				--orange-light: #fff7ed;
+				--orange-border: #fed7aa;
+			}
+			* { margin: 0; padding: 0; box-sizing: border-box; }
+			body {
+				font-family: 'DM Sans', sans-serif;
+				background: var(--off-white);
+				color: var(--text);
+				line-height: 1.6;
+				font-size: 14px;
+				-webkit-font-smoothing: antialiased;
+			}
+			/* SIDEBAR */
+			.sidebar {
+				position: fixed; top: 0; left: 0; width: 228px; height: 100vh;
+				background: var(--sidebar-bg);
+				border-right: 1px solid var(--sidebar-border);
+				display: flex; flex-direction: column; z-index: 100; overflow-y: auto;
+			}
+			.sidebar-top { padding: 22px 18px 18px; border-bottom: 1px solid var(--sidebar-border); }
+			.sidebar-wordmark { display: flex; align-items: center; gap: 7px; margin-bottom: 18px; }
+			.sidebar-wordmark .dot { width: 6px; height: 6px; background: var(--teal); border-radius: 50%; flex-shrink: 0; }
+			.lwd-text {
+				font-family: 'DM Mono', monospace; font-size: 9.5px;
+				color: var(--teal); letter-spacing: 0.14em; text-transform: uppercase;
+			}
+			.sidebar-client {
+				font-family: 'Fraunces', serif; font-size: 15.5px; font-weight: 600;
+				color: rgba(255, 255, 255, 0.92); line-height: 1.2; margin-bottom: 3px;
+			}
+			.sidebar-doctype {
+				font-family: 'DM Mono', monospace; font-size: 9px;
+				color: rgba(255, 255, 255, 0.22); letter-spacing: 0.1em; text-transform: uppercase;
+			}
+			.sidebar-status {
+				display: inline-flex; align-items: center; gap: 5px; margin-top: 11px;
+				background: rgba(24, 161, 173, 0.08); border: 1px solid rgba(24, 161, 173, 0.18);
+				border-radius: 4px; padding: 3px 9px;
+			}
+			.pulse {
+				width: 5px; height: 5px; background: var(--teal); border-radius: 50%;
+				animation: pulse 2s infinite; flex-shrink: 0;
+			}
+			@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+			.sidebar-status span {
+				font-family: 'DM Mono', monospace; font-size: 9px; color: var(--teal);
+				letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500;
+			}
+			.sidebar-nav { padding: 10px 8px; flex: 1; }
+			.nav-group-label {
+				font-family: 'DM Mono', monospace; font-size: 8.5px; letter-spacing: 0.14em;
+				text-transform: uppercase; color: rgba(255, 255, 255, 0.18); padding: 10px 8px 4px;
+			}
+			.nav-link {
+				display: flex; align-items: center; gap: 9px; padding: 6px 8px;
+				color: rgba(255, 255, 255, 0.38); text-decoration: none; font-size: 12.5px;
+				font-weight: 400; border-radius: 5px; transition: all 0.12s; margin-bottom: 1px;
+			}
+			.nav-link:hover { color: rgba(255, 255, 255, 0.8); background: rgba(255, 255, 255, 0.04); }
+			.nav-link.active { color: var(--teal); background: rgba(24, 161, 173, 0.07); font-weight: 500; }
+			.nav-num {
+				font-family: 'DM Mono', monospace; font-size: 9.5px; width: 16px;
+				text-align: center; flex-shrink: 0; opacity: 0.6;
+			}
+			.nav-link.active .nav-num { opacity: 1; }
+			.sidebar-footer {
+				padding: 14px 18px; border-top: 1px solid var(--sidebar-border);
+				font-family: 'DM Mono', monospace; font-size: 8.5px;
+				color: rgba(255, 255, 255, 0.18); letter-spacing: 0.06em; line-height: 2;
+			}
+			/* MAIN */
+			.main { margin-left: 228px; min-height: 100vh; display: flex; flex-direction: column; }
+			/* HEADER */
+			.page-header {
+				background: var(--header-bg); padding: 52px 60px 44px;
+				border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+				position: relative; overflow: hidden;
+			}
+			.page-header::before {
+				content: ''; position: absolute; inset: 0;
+				background: radial-gradient(ellipse at 72% 50%, rgba(24, 161, 173, 0.07) 0%, transparent 60%);
+				pointer-events: none;
+			}
+			.header-overline {
+				font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 0.2em;
+				text-transform: uppercase; color: var(--teal); margin-bottom: 14px;
+				display: flex; align-items: center; gap: 10px;
+			}
+			.header-overline::before {
+				content: ''; display: inline-block; width: 18px; height: 1px;
+				background: var(--teal); opacity: 0.5;
+			}
+			.page-header h1 {
+				font-family: 'Fraunces', serif; font-size: 40px; font-weight: 600;
+				color: rgba(255, 255, 255, 0.94); line-height: 1.08; margin-bottom: 7px; letter-spacing: -0.6px;
+			}
+			.page-header .sub { color: rgba(255, 255, 255, 0.3); font-size: 13px; font-weight: 300; letter-spacing: 0.02em; }
+			.header-meta {
+				display: flex; gap: 0; margin-top: 34px;
+				border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 7px;
+				overflow: hidden; width: fit-content; background: rgba(255, 255, 255, 0.02);
+			}
+			.meta-item {
+				padding: 13px 22px; border-right: 1px solid rgba(255, 255, 255, 0.07);
+				display: flex; flex-direction: column; gap: 4px;
+			}
+			.meta-item:last-child { border-right: none; }
+			.meta-label {
+				font-family: 'DM Mono', monospace; font-size: 8.5px; letter-spacing: 0.12em;
+				text-transform: uppercase; color: rgba(255, 255, 255, 0.22);
+			}
+			.meta-value { font-size: 12.5px; font-weight: 500; color: rgba(255, 255, 255, 0.75); }
+			.meta-value.warn { color: #fbbf24; }
+			/* CONTENT */
+			.content { padding: 48px 60px 96px; flex: 1; }
+			section { margin-bottom: 64px; scroll-margin-top: 32px; }
+			.section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+			.section-num {
+				font-family: 'DM Mono', monospace; font-size: 9.5px; color: var(--teal);
+				background: var(--teal-dim); border: 1px solid rgba(24, 161, 173, 0.18);
+				border-radius: 4px; padding: 2px 7px; font-weight: 500; letter-spacing: 0.06em;
+			}
+			.section-header h2 {
+				font-family: 'Fraunces', serif; font-size: 19px; font-weight: 600;
+				color: var(--gray-900); letter-spacing: -0.2px;
+			}
+			.section-divider { height: 1px; background: var(--gray-200); margin-bottom: 22px; }
+			/* CARDS */
+			.card {
+				background: var(--white); border: 1px solid var(--gray-200);
+				border-radius: 8px; padding: 20px 22px; margin-bottom: 10px;
+			}
+			.card-title {
+				font-family: 'DM Mono', monospace; font-size: 9.5px; font-weight: 500;
+				color: var(--gray-400); text-transform: uppercase; letter-spacing: 0.1em;
+				margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--gray-100);
+			}
+			.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+			/* DATA ROWS */
+			.data-row {
+				display: grid; grid-template-columns: 144px 1fr; gap: 14px; align-items: start;
+				padding: 8px 0; border-bottom: 1px solid var(--gray-100);
+			}
+			.data-row:last-child { border-bottom: none; }
+			.data-label {
+				font-family: 'DM Mono', monospace; font-size: 10px; color: var(--gray-400);
+				letter-spacing: 0.04em; padding-top: 1px;
+			}
+			.data-value { font-size: 13px; color: var(--gray-700); font-weight: 400; line-height: 1.5; }
+			.data-value a { color: var(--teal); text-decoration: none; }
+			.data-value a:hover { text-decoration: underline; }
+			/* CALLOUTS */
+			.callout {
+				border-radius: 7px; padding: 13px 17px; margin-bottom: 12px;
+				display: flex; gap: 11px; align-items: flex-start; border: 1px solid transparent;
+			}
+			.callout-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+			.callout-body strong { display: block; font-size: 12px; font-weight: 600; margin-bottom: 3px; }
+			.callout-body p, .callout-body span, .callout-body li { font-size: 12px; line-height: 1.55; }
+			.callout-body ul { margin: 4px 0 0 16px; }
+			.callout.info { background: var(--teal-light); border-color: rgba(24, 161, 173, 0.2); color: #0e7490; }
+			.callout.warn { background: var(--orange-light); border-color: var(--orange-border); color: var(--orange); }
+			.callout.success { background: var(--green-light); border-color: var(--green-border); color: var(--green); }
+			.callout.neutral { background: var(--gray-50); border-color: var(--gray-200); color: var(--gray-600); }
+			/* HIGHLIGHT BOX */
+			.highlight-box {
+				background: #0f0f0f; border: 1px solid rgba(255, 255, 255, 0.07);
+				border-radius: 8px; padding: 22px 26px; margin-bottom: 14px;
+				position: relative; overflow: hidden;
+			}
+			.highlight-box::before {
+				content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+				background: var(--teal); border-radius: 8px 0 0 8px;
+			}
+			.highlight-box strong {
+				font-family: 'DM Mono', monospace; font-size: 9.5px; color: var(--teal);
+				letter-spacing: 0.12em; text-transform: uppercase; display: block; margin-bottom: 8px;
+			}
+			.highlight-box p { font-size: 14px; color: rgba(255, 255, 255, 0.65); line-height: 1.65; font-weight: 300; }
+			/* QUESTION ITEMS */
+			.question-item { padding: 14px 0; border-bottom: 1px solid var(--gray-100); }
+			.question-item:last-child { border-bottom: none; }
+			.question-text { font-size: 13px; font-weight: 600; color: var(--gray-900); margin-bottom: 4px; }
+			.question-context { font-size: 12px; color: var(--gray-500); line-height: 1.55; }
+			/* PILLS */
+			.pill {
+				display: inline-block; font-size: 9px; font-weight: 600; padding: 2px 8px;
+				border-radius: 4px; font-family: 'DM Mono', monospace; letter-spacing: 0.06em;
+				text-transform: uppercase; border: 1px solid transparent;
+			}
+			.pill-orange { background: var(--orange-light); color: var(--orange); border-color: var(--orange-border); }
+			.pill-gray { background: var(--gray-100); color: var(--gray-500); border-color: var(--gray-200); }
+			.pill-teal { background: var(--teal-dim); color: var(--teal); border-color: rgba(24, 161, 173, 0.18); }
+			.pill-green { background: var(--green-light); color: var(--green); border-color: var(--green-border); }
+			/* EMAIL BLOCK */
+			.email-block {
+				background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: 6px;
+				padding: 18px 20px; font-family: 'DM Sans', sans-serif; font-size: 13px;
+				color: var(--gray-700); line-height: 1.7; white-space: pre-wrap; margin-top: 10px;
+			}
+			/* CHECKLIST */
+			.checklist-item {
+				display: flex; align-items: flex-start; gap: 10px; padding: 10px 0;
+				border-bottom: 1px solid var(--gray-100);
+			}
+			.checklist-item:last-child { border-bottom: none; }
+			.checklist-icon { font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+			.checklist-body { flex: 1; }
+			.checklist-body strong { font-size: 13px; font-weight: 600; color: var(--gray-800); display: block; margin-bottom: 2px; }
+			.checklist-body span { font-size: 11.5px; color: var(--gray-500); line-height: 1.45; }
+			.checklist-status { margin-left: auto; flex-shrink: 0; padding-top: 1px; }
+			/* RESPONSIVE */
+			@media (max-width: 1024px) {
+				.sidebar { width: 200px; }
+				.main { margin-left: 200px; }
+				.page-header, .content { padding-left: 36px; padding-right: 36px; }
+			}
+			@media (max-width: 768px) {
+				.sidebar { display: none; }
+				.main { margin-left: 0; }
+				.two-col { grid-template-columns: 1fr; }
+				.page-header, .content { padding-left: 20px; padding-right: 20px; }
+				.header-meta { flex-direction: column; width: 100%; }
+				.meta-item { border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+				.meta-item:last-child { border-bottom: none; }
+				.data-row { grid-template-columns: 1fr; gap: 2px; }
+				.data-label { font-size: 9px; padding-bottom: 0; }
+				.checklist-item { flex-wrap: wrap; }
+				.checklist-status { margin-left: 23px; }
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="sidebar">
+			<div class="sidebar-top">
+				<div class="sidebar-wordmark">
+					<div class="dot"></div>
+					<span class="lwd-text">Latz Web Design</span>
+				</div>
+				<div class="sidebar-client">Christine Bakewicz</div>
+				<div class="sidebar-doctype">Discovery Prep</div>
+				<div class="sidebar-status">
+					<div class="pulse"></div>
+					<span>Pre-Discovery</span>
+				</div>
+			</div>
+
+			<div class="sidebar-nav">
+				<div class="nav-group-label">Prep</div>
+				<a href="#referral" class="nav-link active"><span class="nav-num">01</span> Referral Context</a>
+				<a href="#known" class="nav-link"><span class="nav-num">02</span> What We Know</a>
+				<a href="#discovery" class="nav-link"><span class="nav-num">03</span> Discovery Questions</a>
+				<a href="#email" class="nav-link"><span class="nav-num">04</span> Email Sent</a>
+				<a href="#next" class="nav-link"><span class="nav-num">05</span> Next Steps</a>
+			</div>
+
+			<div class="sidebar-footer">
+				Latz Web Design LLC<br />
+				Stevens Point, WI<br />
+				jordan@latzwebdesign.com<br /><br />
+				No fluff. Just results.
+			</div>
+		</nav>
+
+		<div class="main">
+			<div class="page-header">
+				<div class="header-overline">Discovery Prep · Website + Brand</div>
+				<h1>Christine Bakewicz</h1>
+				<div class="sub">
+					New speaking &amp; facilitation business (leadership + team development) &nbsp;·&nbsp; Website, possible logo &amp; brand design
+				</div>
+
+				<div class="header-meta">
+					<div class="meta-item">
+						<span class="meta-label">Contact</span>
+						<span class="meta-value">Christine Bakewicz</span>
+					</div>
+					<div class="meta-item">
+						<span class="meta-label">Project Type</span>
+						<span class="meta-value">Website + Logo/Brand (TBD)</span>
+					</div>
+					<div class="meta-item">
+						<span class="meta-label">Referred By</span>
+						<span class="meta-value">Stephanie Elliston's site (portfolio)</span>
+					</div>
+					<div class="meta-item">
+						<span class="meta-label">Status</span>
+						<span class="meta-value warn">Pre-Discovery</span>
+					</div>
+				</div>
+			</div>
+
+			<div class="content">
+				<!-- 01: REFERRAL CONTEXT -->
+				<section id="referral">
+					<div class="section-header">
+						<span class="section-num">01</span>
+						<h2>Referral Context</h2>
+					</div>
+					<div class="section-divider"></div>
+
+					<div class="highlight-box">
+						<strong>The Lead</strong>
+						<p>
+							Inbound contact form lead, not a partner referral. Christine saw that you built Stephanie Elliston's website while prepping for a networking call with Stephanie, and reached out because she's starting a leadership and team development speaking business, needs a website, and is open to logo and brand work too.
+						</p>
+					</div>
+
+					<div class="card">
+						<div class="card-title">How It Came In</div>
+						<div class="data-row">
+							<span class="data-label">Source</span>
+							<span class="data-value">Latz Web Design contact form. Service checked: web-design only. Logo and brand mentioned in her message.</span>
+						</div>
+						<div class="data-row">
+							<span class="data-label">Submitted</span>
+							<span class="data-value">Sat, Dec 5, 2026 at 1:31 AM. Two days old by the time you replied (Mon, Dec 7).</span>
+						</div>
+						<div class="data-row">
+							<span class="data-label">The Connection</span>
+							<span class="data-value">Stephanie Elliston, past client (you built her site). Stephanie is the personal coach of one of Christine's work colleagues. Christine doesn't know Stephanie personally.</span>
+						</div>
+						<div class="data-row">
+							<span class="data-label">Stephanie's Role</span>
+							<span class="data-value">None in the referral. Stephanie didn't send her. Your work on Stephanie's site did. Christine has a networking call with Stephanie scheduled for Dec 21.</span>
+						</div>
+						<div class="data-row">
+							<span class="data-label">Why It Matters</span>
+							<span class="data-value">Your portfolio is doing the selling here. Stephanie's site is effectively Christine's reference point for what she wants, and Stephanie will likely be asked about you on Dec 21. Coaching and leadership development are adjacent spaces, so this could open more leads in that niche.</span>
+						</div>
+					</div>
+
+					<div class="callout neutral">
+						<span class="callout-icon">🤝</span>
+						<div class="callout-body">
+							<strong>No partnership card needed</strong>
+							<span>There's no referring partner with an ongoing arrangement here. Optional: a quick thank-you or heads-up to Stephanie that someone found you through her site. Keep Christine's business details out of it. That's Christine's story to share on the 21st.</span>
+						</div>
+					</div>
+				</section>
+
+				<!-- 02: WHAT WE KNOW -->
+				<section id="known">
+					<div class="section-header">
+						<span class="section-num">02</span>
+						<h2>What We Know</h2>
+					</div>
+					<div class="section-divider"></div>
+
+					<div class="two-col" style="margin-bottom: 10px">
+						<div class="card">
+							<div class="card-title">The Client</div>
+							<div class="data-row">
+								<span class="data-label">Name</span>
+								<span class="data-value">Christine Bakewicz</span>
+							</div>
+							<div class="data-row">
+								<span class="data-label">Email</span>
+								<span class="data-value">christine.bakewicz@uhg.com. This is a UnitedHealth Group work address, not a personal one.</span>
+							</div>
+							<div class="data-row">
+								<span class="data-label">Phone</span>
+								<span class="data-value">Not provided</span>
+							</div>
+							<div class="data-row">
+								<span class="data-label">Day Job</span>
+								<span class="data-value">Works at UnitedHealth Group (from email domain). Role not stated. Building the business on the side.</span>
+							</div>
+							<div class="data-row">
+								<span class="data-label">Location</span>
+								<span class="data-value">Unknown</span>
+							</div>
+							<div class="data-row">
+								<span class="data-label">Self-Description</span>
+								<span class="data-value">"A millennial who operates like a boomer when it comes to tech." Says she's terrible with tech and didn't know where to start with a website.</span>
+							</div>
+							<div class="data-row">
+								<span class="data-label">Personality</span>
+								<span class="data-value">Warm, self-aware, a little playful (the ": )" after her "fancy way of saying" line). Proactive networker: lined up a call with Stephanie through a colleague's connection.</span>
+							</div>
+						</div>
+
+						<div class="card">
+							<div class="card-title">The Project</div>
+							<div class="data-row">
+								<span class="data-label">Project Type</span>
+								<span class="data-value">Website, plus possible logo and "other brand design stuff." Brand scope undefined.</span>
+							</div>
+							<div class="data-row">
+								<span class="data-label">Business</span>
+								<span class="data-value">Speaking and facilitation business focused on leadership and team development. Her framing: helping "steward the gift of potential."</span>
+							</div>
+							<div class="data-row">
+								<span class="data-label">Business Name</span>
+								<span class="data-value">Not stated. May not exist yet.</span>
+							</div>
+							<div class="data-row">
+								<span class="data-label">Stage</span>
+								<span class="data-value">"In its infancy." No existing site mentioned, no logo mentioned. Starting from zero.</span>
+							</div>
+							<div class="data-row">
+								<span class="data-label">Target Audience</span>
+								<span class="data-value">Not stated. Leadership and team development usually means corporate HR/L&amp;D buyers, event and conference organizers, and team leaders, but confirm.</span>
+							</div>
+							<div class="data-row">
+								<span class="data-label">Design Direction</span>
+								<span class="data-value">None provided. Stephanie Elliston's site is the only reference point, and she liked it enough to reach out.</span>
+							</div>
+							<div class="data-row">
+								<span class="data-label">Her Words</span>
+								<span class="data-value">Wants to chat about "the website investment." She's already thinking of it as an investment, not a cost.</span>
+							</div>
+						</div>
+					</div>
+
+					<div class="callout info">
+						<span class="callout-icon">📌</span>
+						<div class="callout-body">
+							<strong>What's working in your favor</strong>
+							<span>She came to you, already sold by work she's seen. Blank slate: no old site to migrate, no legacy brand to fight. Her tech discomfort is exactly the pain point you solve: a custom CMS she can actually use, no monthly fees, and a direct line to you when she's stuck. "Steward the gift of potential" is a strong brand seed with real personality. And she framed the website as an investment before you said a word about price.</span>
+						</div>
+					</div>
+
+					<div class="callout warn">
+						<span class="callout-icon">⚠️</span>
+						<div class="callout-body">
+							<strong>Missing or unclear</strong>
+							<ul>
+								<li>Only contact is a UnitedHealth Group work email. Get a personal email and phone. Side-business conversations on a corporate inbox may not be ideal for her.</li>
+								<li>No business name, no domain, no logo. Brand may need to come before the site.</li>
+								<li>No budget discussed. Early-stage business on a side income may mean a tighter number, or a phased build.</li>
+								<li>No timeline. Unknown whether she has a launch date, a first booking, or plans to leave her day job.</li>
+								<li>Unclear what "other brand design stuff" covers: business cards, speaker one-sheet, slide templates, social graphics?</li>
+								<li>Unknown what she has for content: headshots, speaking video, testimonials, bio, offer descriptions.</li>
+								<li>Likely only available evenings or around work hours (she submitted at 1:31 AM on a Saturday).</li>
+							</ul>
+						</div>
+					</div>
+				</section>
+
+				<!-- 03: DISCOVERY QUESTIONS -->
+				<section id="discovery">
+					<div class="section-header">
+						<span class="section-num">03</span>
+						<h2>Discovery Questions</h2>
+					</div>
+					<div class="section-divider"></div>
+
+					<div class="callout neutral">
+						<span class="callout-icon">🎯</span>
+						<div class="callout-body">
+							<strong>Notes to self, not a script</strong>
+							<span>She told you she's not a tech person, so keep the conversation in plain language and focused on her business, not the build. The biggest early question is order of operations: does she need the name and brand settled before the site? Skip anything she answers in reply to the first email.</span>
+						</div>
+					</div>
+
+					<div class="card">
+						<div class="card-title">The Business &amp; Who It Serves</div>
+						<div class="question-item">
+							<div class="question-text">What exactly will you be selling?</div>
+							<div class="question-context">Keynotes, workshops, multi-session team programs, retreats, 1:1 coaching? Each one shapes the site's pages and the call to action. Find out which one she wants to lead with, since a brand-new business usually needs one clear offer up front.</div>
+						</div>
+						<div class="question-item">
+							<div class="question-text">Who's the buyer: the person booking you, not just the people in the room?</div>
+							<div class="question-context">HR and L&amp;D leaders, conference organizers, executives, nonprofits? The site has to convince the person signing off on the engagement. This drives tone, proof, and how formal the brand feels.</div>
+						</div>
+						<div class="question-item">
+							<div class="question-text">What makes your approach different from other leadership facilitators?</div>
+							<div class="question-context">"Steward the gift of potential" is a good start. Dig into what's behind it: her background, a method or framework, a point of view. That's what turns the site from generic consultant to someone people remember.</div>
+						</div>
+						<div class="question-item">
+							<div class="question-text">Where are you in getting the business set up?</div>
+							<div class="question-context">Name chosen, LLC formed, domain bought? Not your job to handle those, but it tells you whether brand comes first and how soon a site can realistically launch.</div>
+						</div>
+					</div>
+
+					<div class="card">
+						<div class="card-title">Brand &amp; Logo</div>
+						<div class="question-item">
+							<div class="question-text">What did you like about Stephanie's site?</div>
+							<div class="question-context">It's her only reference so far. Find out if it was the look, the feel, the way it explains the offer, or just that it looked professional. Pull up Stephanie's site beforehand so you can talk specifics.</div>
+						</div>
+						<div class="question-item">
+							<div class="question-text">When someone finishes your workshop, how do you want them to describe you?</div>
+							<div class="question-context">Gets at brand personality without asking "what's your brand voice." Warm and encouraging? Sharp and challenging? Grounded and faith-adjacent ("steward" and "gift" may hint at something, but don't assume)? Let her tell you.</div>
+						</div>
+						<div class="question-item">
+							<div class="question-text">Any colors, styles, or brands you're drawn to, or that you definitely don't want?</div>
+							<div class="question-context">She has no visual references yet. Ask her to send a few sites or brands she likes, even outside her industry. Gives Alyssa something to work from.</div>
+						</div>
+						<div class="question-item">
+							<div class="question-text">What does "other brand design stuff" mean to you?</div>
+							<div class="question-context">Speakers often need a one-sheet or speaker kit (PDF for event planners), branded slide templates, business cards, LinkedIn banner, email signature. Pin down the list so the estimate matches. This is where scope can quietly grow.</div>
+						</div>
+						<div class="question-item">
+							<div class="question-text">Where will the logo show up most?</div>
+							<div class="question-context">Website, slides on a big screen, workbooks and handouts, LinkedIn, name tags. Slide decks and print materials matter more for a facilitator than for most clients. Determines whether Alyssa needs simplified marks and alternate versions.</div>
+						</div>
+					</div>
+
+					<div class="card">
+						<div class="card-title">Website Goals &amp; Content</div>
+						<div class="question-item">
+							<div class="question-text">What's the one thing you want someone to do on the site?</div>
+							<div class="question-context">Book a discovery call, submit a speaking inquiry, download a speaker kit, join an email list? For a new business this is usually inquiry or booking. Defines what "built to convert" means for her.</div>
+						</div>
+						<div class="question-item">
+							<div class="question-text">How do you want inquiries and bookings to work?</div>
+							<div class="question-context">Simple form to your inbox, or a scheduling tool like Calendly? Does she already use anything? Keep it simple given her tech comfort.</div>
+						</div>
+						<div class="question-item">
+							<div class="question-text">What do you have for photos, video, and proof?</div>
+							<div class="question-context">Professional headshots, any video of her speaking or facilitating, testimonials from people she's trained. Proof is the hardest part for a brand-new speaker. If she has none, talk about what she can gather before launch, and whether she needs a photographer.</div>
+						</div>
+						<div class="question-item">
+							<div class="question-text">Who's writing the copy?</div>
+							<div class="question-context">She's a speaker, so she may be comfortable with words, but writing about yourself is a different skill. Find out if she wants to write it, wants help, or expects it from you. Affects scope.</div>
+						</div>
+						<div class="question-item">
+							<div class="question-text">Do you want to publish anything: articles, a blog, an email newsletter?</div>
+							<div class="question-context">Thought leadership is common for speakers. If she wants it, the CMS needs to make posting easy for someone who says she's bad with tech.</div>
+						</div>
+						<div class="question-item">
+							<div class="question-text">How much do you want to update yourself vs. have me handle?</div>
+							<div class="question-context">She says she's terrible with tech. Reassure her: the custom CMS is built for exactly that, and she can reach you directly. Gauge what she'd realistically touch: events, testimonials, posts.</div>
+						</div>
+					</div>
+
+					<div class="card">
+						<div class="card-title">Day Job, Timeline &amp; Budget</div>
+						<div class="question-item">
+							<div class="question-text">Is there a date you're working toward?</div>
+							<div class="question-context">First paid engagement, a conference, a planned exit from her day job? Also find out how the Dec 21 Stephanie call fits. She may be gathering advice and not ready to start until after.</div>
+						</div>
+						<div class="question-item">
+							<div class="question-text">Anything from your day job that affects what goes on the site?</div>
+							<div class="question-context">Ask lightly. She may not be able to name her employer, internal programs, or colleagues as testimonials, or may want to keep a low profile while still employed. Affects content and launch timing. Don't advise on her employment situation, just plan around it.</div>
+						</div>
+						<div class="question-item">
+							<div class="question-text">What's the best way to reach you for this?</div>
+							<div class="question-context">Get a personal email and phone, and her preferred times. If she wants to keep using the work email, that's her call.</div>
+						</div>
+						<div class="question-item">
+							<div class="question-text">Do you have a budget range in mind for the website, and for the brand work?</div>
+							<div class="question-context">Frame it as helping you scope it right: a full logo and brand system plus site is a different number from a site with a simple wordmark. She's early stage, so be ready to talk phasing (brand first, site second, or a lean launch site that grows). The no-monthly-fees, you-own-it model is a real selling point for a new business watching cash.</div>
+						</div>
+						<div class="question-item">
+							<div class="question-text">Is anyone else weighing in on decisions?</div>
+							<div class="question-context">Probably just her, but she might be leaning on a mentor, partner, or coach (possibly Stephanie after Dec 21). Good to know who else has opinions on the brand.</div>
+						</div>
+					</div>
+				</section>
+
+				<!-- 04: EMAIL SENT -->
+				<section id="email">
+					<div class="section-header">
+						<span class="section-num">04</span>
+						<h2>Email Sent</h2>
+					</div>
+					<div class="section-divider"></div>
+
+					<div class="card">
+						<div class="card-title">First Message to Client</div>
+						<div class="data-row">
+							<span class="data-label">Subject</span>
+							<span class="data-value">Your Speaking Business: Website + Brand</span>
+						</div>
+						<div class="data-row">
+							<span class="data-label">Date</span>
+							<span class="data-value">December 7, 2026</span>
+						</div>
+						<div class="data-row">
+							<span class="data-label">To</span>
+							<span class="data-value">Christine Bakewicz (christine.bakewicz@uhg.com)</span>
+						</div>
+						<div class="data-row">
+							<span class="data-label">CC</span>
+							<span class="data-value">None</span>
+						</div>
+						<div class="data-row">
+							<span class="data-label">Status</span>
+							<span class="data-value"><span class="pill pill-green">Sent</span></span>
+						</div>
+
+						<div class="email-block">Hi Christine,
+
+Thanks for reaching out, and I love that you found me through Stephanie's site. Hope your conversation with her on the 21st goes great.
+
+"Steward the gift of potential" is a fancy way of saying it, sure, but it's also a really good line. That kind of phrase can anchor a whole brand, and starting from scratch means we get to build everything around it with nothing to undo.
+
+You mentioned logo and brand stuff too. That's right in our wheelhouse, from brand strategy and the logo to social media graphics and marketing materials. Since you're starting fresh, building the brand and the website together means everything looks and sounds like it came from the same place.
+
+And don't worry about the tech side. You won't need to be good at it.
+
+A few things that would help me get a feel for where you're at:
+
+Do you have a business name picked out yet, and a domain? Any early ideas on the look and feel are welcome too, even if it's just a vibe.
+
+Who do you picture hiring you? Companies bringing you in for their teams, conference organizers looking for a speaker, individual leaders, or a mix?
+
+When someone lands on your site, what do you most want them to do: book a call with you, request you for an event, something else?
+
+Is there a timeline you're working toward, like a launch or a first engagement?
+
+Feel free to just reply here whenever you get a chance. If it's easier to talk it through, I'm happy to hop on a call or a video chat, evenings included. Also, if there's a personal email that's better for business stuff, send it my way.
+
+Looking forward to it.
+
+Jordan</div>
+					</div>
+				</section>
+
+				<!-- 05: NEXT STEPS -->
+				<section id="next">
+					<div class="section-header">
+						<span class="section-num">05</span>
+						<h2>Next Steps</h2>
+					</div>
+					<div class="section-divider"></div>
+
+					<div class="card">
+						<div class="card-title">Checklist</div>
+						<div class="checklist-item">
+							<span class="checklist-icon">✓</span>
+							<div class="checklist-body">
+								<strong>Send first email to Christine</strong>
+								<span>Sent Dec 7 as a new thread to her work email.</span>
+							</div>
+							<span class="checklist-status"><span class="pill pill-green">Done</span></span>
+						</div>
+						<div class="checklist-item">
+							<span class="checklist-icon">○</span>
+							<div class="checklist-body">
+								<strong>Get personal email and phone</strong>
+								<span>Asked in the first email. Switch the thread over if she sends one.</span>
+							</div>
+							<span class="checklist-status"><span class="pill pill-gray">Waiting</span></span>
+						</div>
+						<div class="checklist-item">
+							<span class="checklist-icon">○</span>
+							<div class="checklist-body">
+								<strong>Re-review Stephanie Elliston's site</strong>
+								<span>It's Christine's reference point. Know what you built and what she likely responded to before the call.</span>
+							</div>
+							<span class="checklist-status"><span class="pill pill-orange">Pending</span></span>
+						</div>
+						<div class="checklist-item">
+							<span class="checklist-icon">○</span>
+							<div class="checklist-body">
+								<strong>Optional: thank Stephanie</strong>
+								<span>Short note that her site brought in a lead. No details about Christine's business.</span>
+							</div>
+							<span class="checklist-status"><span class="pill pill-gray">Optional</span></span>
+						</div>
+						<div class="checklist-item">
+							<span class="checklist-icon">○</span>
+							<div class="checklist-body">
+								<strong>Complete discovery conversation</strong>
+								<span>Likely evenings or around her work schedule. Settle brand-first vs. site-first early.</span>
+							</div>
+							<span class="checklist-status"><span class="pill pill-orange">Pending</span></span>
+						</div>
+						<div class="checklist-item">
+							<span class="checklist-icon">○</span>
+							<div class="checklist-body">
+								<strong>Run overview generator</strong>
+								<span>After discovery, with everything gathered.</span>
+							</div>
+							<span class="checklist-status"><span class="pill pill-gray">Waiting</span></span>
+						</div>
+						<div class="checklist-item">
+							<span class="checklist-icon">○</span>
+							<div class="checklist-body">
+								<strong>Create estimate based on scope</strong>
+								<span>Discuss logo and brand pieces with Alyssa. Consider a phased option given the business is brand new.</span>
+							</div>
+							<span class="checklist-status"><span class="pill pill-gray">Waiting</span></span>
+						</div>
+						<div class="checklist-item">
+							<span class="checklist-icon">○</span>
+							<div class="checklist-body">
+								<strong>Run logo project &amp; design brief generator</strong>
+								<span>Only if brand work is in scope. Do this before the website proposal if the brand needs to land first.</span>
+							</div>
+							<span class="checklist-status"><span class="pill pill-gray">Waiting</span></span>
+						</div>
+						<div class="checklist-item">
+							<span class="checklist-icon">○</span>
+							<div class="checklist-body">
+								<strong>Run proposal generator</strong>
+								<span>Website proposal once scope and budget are clear.</span>
+							</div>
+							<span class="checklist-status"><span class="pill pill-gray">Waiting</span></span>
+						</div>
+					</div>
+				</section>
+			</div>
+		</div>
+
+		<script>
+			const sections = document.querySelectorAll('section[id]');
+			const navLinks = document.querySelectorAll('.nav-link');
+			const observer = new IntersectionObserver(
+				(entries) => {
+					entries.forEach((entry) => {
+						if (entry.isIntersecting) {
+							navLinks.forEach((link) => {
+								link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+							});
+						}
+					});
+				},
+				{ rootMargin: '-20% 0px -75% 0px' }
+			);
+			sections.forEach((section) => observer.observe(section));
+		</script>
+	</body>
+</html>
