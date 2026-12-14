@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>Pal's Park: Website Additions | Latz Web Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+	:root {
+		--purple: #6D3A77;
+		--purple-tint: #F4ECF6;
+		--purple-line: #E3D2E7;
+		--green: #91C560;
+		--green-tint: #EEF6E4;
+		--yellow: #F6C74C;
+		--cream: #FFF6DC;
+		--cream-line: #F1E2B4;
+		--red: #CF2C2C;
+		--ink: #211E1E;
+		--body: #4A4545;
+		--muted: #6F6868;
+		--line: #E8E3E6;
+		--white: #FFFFFF;
+	}
+	* { margin: 0; padding: 0; box-sizing: border-box; }
+	html { scroll-behavior: smooth; }
+	body {
+		font-family: 'Rubik', sans-serif;
+		font-weight: 400;
+		background: var(--white);
+		color: var(--body);
+		line-height: 1.65;
+		font-size: 16px;
+		-webkit-font-smoothing: antialiased;
+	}
+	.wrap { max-width: 1060px; margin: 0 auto; padding: 0 36px; }
+	h1, h2, h3, h4 { font-family: 'Rubik', sans-serif; font-weight: 600; color: var(--ink); }
+	.label {
+		font-weight: 600; font-size: 12px; letter-spacing: 0.16em;
+		text-transform: uppercase; color: var(--purple);
+	}
+	.lead { font-size: 20px; line-height: 1.5; color: var(--ink); }
+
+	/* TOP BAR */
+	.topbar { border-bottom: 1px solid var(--line); }
+	.topbar .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; padding-bottom: 16px; }
+	.topbar span { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+	.topbar strong { color: var(--ink); font-weight: 600; }
+
+	/* HERO */
+	.hero { padding: 56px 0 0; }
+	.hero-grid { display: grid; grid-template-columns: 1fr 260px; gap: 40px; align-items: center; }
+	.hero .label { margin-bottom: 14px; }
+	.hero h1 { font-size: 56px; line-height: 1.05; letter-spacing: -1px; margin-bottom: 18px; }
+	.hero .lead { max-width: 620px; }
+	.hero-art { display: flex; justify-content: flex-end; }
+	.hero-art img { width: 250px; height: auto; display: block; }
+	.stripe { display: flex; height: 6px; margin-top: 44px; border-radius: 3px; overflow: hidden; }
+	.stripe i { flex: 1; }
+	.stripe i:nth-child(1) { background: var(--purple); }
+	.stripe i:nth-child(2) { background: var(--red); }
+	.stripe i:nth-child(3) { background: var(--yellow); }
+	.stripe i:nth-child(4) { background: var(--green); }
+
+	.meta { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--cream); margin-top: 6px; border-radius: 0 0 4px 4px; }
+	.meta div { padding: 18px 24px; border-right: 1px solid var(--cream-line); }
+	.meta div:last-child { border-right: none; }
+	.meta small { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--purple); margin-bottom: 4px; }
+	.meta strong { font-size: 16px; font-weight: 600; color: var(--ink); }
+
+	/* SECTIONS */
+	section { padding: 72px 0 0; }
+	.head { margin-bottom: 30px; max-width: 740px; }
+	.head .label { margin-bottom: 10px; }
+	h2 { font-size: 36px; line-height: 1.12; letter-spacing: -0.5px; margin-bottom: 12px; }
+	.head p.sub { margin-top: 8px; }
+
+	/* ALREADY HANDLED */
+	.done { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+	.done > div { padding: 24px 20px 26px 0; }
+	.done > div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+	.tag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 4px 10px; border-radius: 3px; margin-bottom: 12px; }
+	.tag.green { background: var(--green-tint); color: #3F6B1C; }
+	.tag.cream { background: var(--cream); color: #7A5A00; }
+	.tag.purple { background: var(--purple-tint); color: var(--purple); }
+	.done h3 { font-size: 19px; margin-bottom: 6px; line-height: 1.25; }
+	.done p { font-size: 14.5px; }
+
+
+	.previewbar { margin-top: 20px; display: flex; justify-content: space-between; align-items: center; gap: 20px; background: var(--purple-tint); border-left: 3px solid var(--purple); border-radius: 0 4px 4px 0; padding: 18px 24px; }
+	.previewbar p { font-size: 16px; color: var(--ink); font-weight: 600; }
+	.btn { display: inline-block; background: var(--purple); color: var(--white); font-weight: 600; font-size: 15px; padding: 12px 24px; border-radius: 999px; text-decoration: none; white-space: nowrap; }
+	.btn:hover { background: #5A2F63; }
+	.btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+
+	/* ITEMS */
+	.item { margin-top: 44px; }
+	.item:first-of-type { margin-top: 0; }
+	.item-head { display: grid; grid-template-columns: 56px 1fr; gap: 18px; align-items: start; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+	.num { width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 600; color: var(--white); }
+	.num.n1 { background: var(--purple); }
+	.num.n2 { background: var(--red); }
+	.num.n3 { background: var(--yellow); color: var(--ink); }
+	.num.n4 { background: var(--green); color: var(--ink); }
+	.item-head h3 { font-size: 28px; line-height: 1.15; margin-bottom: 6px; letter-spacing: -0.3px; }
+	.item-head p { font-size: 15.5px; max-width: 760px; }
+	.where { display: inline-block; margin-top: 8px; font-size: 13.5px; color: var(--ink); background: var(--cream); padding: 6px 12px; border-radius: 3px; }
+	.where b { font-weight: 600; }
+
+	.opts { display: grid; gap: 18px; align-items: stretch; }
+	.opts.two { grid-template-columns: 1fr 1fr; }
+	.opts.three { grid-template-columns: repeat(3, 1fr); }
+	.opt { background: var(--white); border: 1px solid var(--line); border-radius: 4px; padding: 30px 26px 24px; display: flex; flex-direction: column; position: relative; }
+	.opt .code { font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--purple); margin-bottom: 8px; }
+	.opt h4 { font-size: 19px; line-height: 1.25; margin-bottom: 12px; }
+	.opt .price { font-size: 42px; font-weight: 600; color: var(--ink); letter-spacing: -1px; line-height: 1; margin-bottom: 6px; }
+	.opt .price small { font-size: 16px; font-weight: 600; letter-spacing: 0; color: var(--muted); }
+	.opt .pnote { font-size: 13px; color: var(--muted); margin-bottom: 16px; min-height: 20px; }
+	.opt ul { list-style: none; border-top: 1px solid var(--line); padding-top: 14px; flex: 1; }
+	.opt li { font-size: 14.5px; padding: 5px 0 5px 22px; position: relative; line-height: 1.5; }
+	.opt li::before { content: ''; position: absolute; left: 2px; top: 13px; width: 7px; height: 7px; border-radius: 50%; background: var(--purple); }
+	.opt.addon { background: var(--cream); border-color: var(--cream-line); }
+	.opt.addon ul { border-top-color: var(--cream-line); }
+	.opt.addon li::before { background: var(--yellow); }
+	.opt.free { border-color: var(--green); border-width: 2px; padding: 29px 25px 23px; }
+	.opt.free .price { color: #3F6B1C; }
+	.opt.free li::before { background: var(--green); }
+	.opt.rec { background: var(--purple); border-color: var(--purple); color: rgba(255,255,255,0.88); box-shadow: 0 16px 36px rgba(109,58,119,0.22); }
+	.opt.rec .code { color: var(--yellow); }
+	.opt.rec h4, .opt.rec .price { color: var(--white); }
+	.opt.rec .pnote { color: rgba(255,255,255,0.7); }
+	.opt.rec ul { border-top-color: rgba(255,255,255,0.2); }
+	.opt.rec li { color: rgba(255,255,255,0.92); }
+	.opt.rec li::before { background: var(--yellow); }
+	.badge { position: absolute; top: -13px; left: 24px; background: var(--yellow); color: var(--ink); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; padding: 5px 12px; border-radius: 3px; }
+	.opts + .opts { margin-top: 18px; }
+	.subhead { margin: 26px 0 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+	.reason { margin-top: 18px; font-size: 14.5px; color: var(--ink); background: var(--purple-tint); border-left: 3px solid var(--purple); padding: 14px 18px; border-radius: 0 3px 3px 0; }
+
+	/* PICK ANY */
+	.pick { margin-bottom: 40px; border: 1px solid var(--line); border-left: 3px solid var(--green); border-radius: 4px; padding: 20px 26px; display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; }
+	.pick h3 { font-size: 20px; white-space: nowrap; }
+	.pick p { font-size: 15px; }
+
+	/* BUNDLE */
+	.bundle-wrap { background: var(--purple); border-radius: 4px; padding: 44px 40px; color: rgba(255,255,255,0.85); }
+	.bundle-wrap .label { color: var(--yellow); margin-bottom: 10px; }
+	.bundle-wrap h2 { color: var(--white); }
+	.bundle-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; margin-top: 26px; align-items: start; }
+	.bundle-list { list-style: none; border-top: 1px solid rgba(255,255,255,0.22); }
+	.bundle-list li { display: flex; justify-content: space-between; gap: 18px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.22); font-size: 15px; color: rgba(255,255,255,0.92); }
+	.bundle-list li span:last-child { font-weight: 600; white-space: nowrap; color: var(--white); }
+	.bundle-list li em { font-style: normal; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--yellow); margin-right: 8px; }
+	.bundle-price { background: rgba(255,255,255,0.1); border-radius: 4px; padding: 26px 26px 24px; }
+	.bundle-price .was { font-size: 15px; color: rgba(255,255,255,0.72); }
+	.bundle-price .was s { text-decoration-thickness: 2px; }
+	.bundle-price .now { font-size: 54px; font-weight: 600; color: var(--white); letter-spacing: -1.5px; line-height: 1.05; margin: 4px 0 6px; }
+	.bundle-price .save { display: inline-block; background: var(--yellow); color: var(--ink); font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 3px; margin-bottom: 16px; }
+	.bundle-price p { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.55; }
+
+
+	/* BUILD YOUR OWN */
+	.byo { margin-top: 24px; background: var(--cream); border: 1px solid var(--cream-line); border-radius: 4px; padding: 40px 40px 36px; }
+	.byo .label { margin-bottom: 10px; }
+	.byo h2 { font-size: 30px; }
+	.byo-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; margin-top: 18px; align-items: start; }
+	.byo-grid > div:first-child p { font-size: 15.5px; color: var(--ink); }
+	.rules { list-style: none; margin-top: 16px; }
+	.rules li { font-size: 14px; padding: 4px 0 4px 20px; position: relative; }
+	.rules li::before { content: ''; position: absolute; left: 2px; top: 12px; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+	.pickbox { background: var(--white); border: 1px solid var(--cream-line); border-radius: 4px; padding: 6px 22px; }
+	.pickbox ul { list-style: none; }
+	.pickbox li { display: grid; grid-template-columns: 22px 44px 1fr auto; gap: 10px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; color: var(--ink); }
+	.pickbox li:last-child { border-bottom: none; }
+	.pickbox li i { width: 16px; height: 16px; border: 2px solid var(--purple); border-radius: 4px; display: block; }
+	.pickbox li b { font-weight: 600; color: var(--purple); font-size: 13px; letter-spacing: 0.08em; }
+	.pickbox li span:last-child { font-weight: 600; white-space: nowrap; }
+	.byo-foot { margin-top: 20px; font-size: 15px; color: var(--ink); font-weight: 600; }
+
+	/* QUESTIONS */
+	.qs { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+	.q { border: 1px solid var(--line); border-radius: 4px; padding: 24px 26px; }
+	.q.wide { grid-column: 1 / -1; background: var(--cream); border-color: var(--cream-line); }
+	.q h3 { font-size: 18px; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+	.q h3 span { width: 26px; height: 26px; border-radius: 7px; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; color: var(--white); flex-shrink: 0; }
+	.q ul { list-style: none; }
+	.q li { font-size: 14.5px; padding: 6px 0 6px 24px; position: relative; line-height: 1.5; border-top: 1px solid var(--line); }
+	.q li:first-child { border-top: none; }
+	.q.wide li { border-top-color: var(--cream-line); }
+	.q li::before { content: ''; position: absolute; left: 1px; top: 11px; width: 12px; height: 12px; border: 2px solid var(--purple); border-radius: 3px; }
+
+	/* STRIP */
+	.strip { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+	.strip div { padding: 20px 24px; font-size: 14.5px; }
+	.strip div + div { border-left: 1px solid var(--line); }
+	.strip strong { display: block; color: var(--ink); font-weight: 600; font-size: 16px; }
+
+	/* CTA */
+	.cta { margin-top: 72px; background: var(--ink); color: var(--white); }
+	.cta .wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; padding-top: 56px; padding-bottom: 56px; }
+	.cta .label { color: var(--yellow); margin-bottom: 10px; }
+	.cta h2 { color: var(--white); }
+	.cta p { color: rgba(255,255,255,0.8); max-width: 560px; }
+	.steps { list-style: none; margin-top: 18px; counter-reset: s; }
+	.steps li { counter-increment: s; padding-left: 38px; position: relative; font-size: 15.5px; color: rgba(255,255,255,0.9); padding-top: 4px; padding-bottom: 4px; }
+	.steps li::before { content: counter(s); position: absolute; left: 0; top: 4px; width: 26px; height: 26px; border-radius: 50%; background: var(--yellow); color: var(--ink); font-weight: 600; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+	.contact { border-left: 3px solid var(--green); padding-left: 24px; }
+	.contact .name { font-size: 22px; font-weight: 600; margin-bottom: 6px; }
+	.contact a { display: block; color: var(--white); text-decoration: none; font-size: 15.5px; line-height: 1.9; }
+	.contact a:hover { color: var(--yellow); }
+
+	footer { padding: 22px 0 30px; }
+	footer .wrap { text-align: center; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+
+	@media (max-width: 900px) {
+		.wrap { padding: 0 22px; }
+		.hero { padding-top: 36px; }
+		.hero-grid { grid-template-columns: 1fr; gap: 14px; }
+		.hero-art { order: -1; justify-content: flex-start; }
+		.hero-art img { width: 190px; }
+		.hero h1 { font-size: 40px; }
+		.lead { font-size: 18px; }
+		.stripe { margin-top: 30px; }
+		.meta { grid-template-columns: 1fr 1fr; }
+		.meta div:nth-child(2) { border-right: none; }
+		.meta div:nth-child(-n+2) { border-bottom: 1px solid var(--cream-line); }
+		section { padding-top: 56px; }
+		h2 { font-size: 30px; }
+		.done { grid-template-columns: 1fr; }
+		.done > div, .done > div + div { padding: 22px 0; border-left: none; }
+		.done > div + div { border-top: 1px solid var(--line); }
+		.item-head { grid-template-columns: 46px 1fr; gap: 14px; }
+		.num { width: 46px; height: 46px; font-size: 19px; border-radius: 12px; }
+		.item-head h3 { font-size: 24px; }
+		.opts.two, .opts.three { grid-template-columns: 1fr; gap: 24px; }
+		.pick { grid-template-columns: 1fr; gap: 6px; padding: 20px; }
+		.previewbar { flex-direction: column; align-items: flex-start; gap: 14px; padding: 18px 20px; }
+		.pick h3 { white-space: normal; }
+		.bundle-wrap { padding: 32px 22px; }
+		.bundle-grid { grid-template-columns: 1fr; gap: 24px; }
+		.bundle-price .now { font-size: 46px; }
+		.byo { padding: 30px 22px; }
+		.byo-grid { grid-template-columns: 1fr; gap: 22px; }
+		.pickbox { padding: 4px 16px; }
+		.qs { grid-template-columns: 1fr; }
+		.strip { grid-template-columns: 1fr; }
+		.strip div + div { border-left: none; border-top: 1px solid var(--line); }
+		.cta .wrap { grid-template-columns: 1fr; gap: 28px; }
+	}
+	@media (max-width: 540px) {
+		.topbar .wrap { gap: 10px; }
+		.topbar span { font-size: 10px; letter-spacing: 0.1em; white-space: nowrap; }
+		.meta { grid-template-columns: 1fr; }
+		.meta div { border-right: none; border-bottom: 1px solid var(--cream-line); }
+		.meta div:last-child { border-bottom: none; }
+		.hero h1 { font-size: 34px; }
+		.opt .price { font-size: 38px; }
+	}
+	@media print {
+		body { font-size: 13px; }
+		section { padding-top: 32px; break-inside: avoid; }
+		.item, .opt, .q, .bundle-wrap, .byo, .done { break-inside: avoid; }
+		.cta { margin-top: 36px; }
+		* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+	}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+	<div class="wrap">
+		<span>Prepared by <strong>Latz Web Design</strong></span>
+		<span>December 2026</span>
+	</div>
+</div>
+
+<header class="hero">
+	<div class="wrap">
+		<div class="hero-grid">
+			<div>
+				<div class="label">Website Additions</div>
+				<h1>Pal's Park: what's next for the site.</h1>
+				<p class="lead">Four requests from your December 13 and 14 emails, each with options and a price. Pick what you want, send me the answers to the questions at the bottom by December 21, and I'll send the invoice and schedule the work.</p>
+			</div>
+			<div class="hero-art">
+				<img src="data:image/webp;base64,UklGRjARAABXRUJQVlA4WAoAAAAwAAAALAEAuAAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBI6woAAAEnIBBI4WYXERGD7Nq2gki6oAFgtQFQFAFYLQEo3PyTAh6ITn/NR0T/JwD3/waNv6gh/Z8kkvyLfElS/T2+zPVfw+z8i5hvYnn6U3wT68+0OLdUlmVx7qUGsZSWltejbMzDvlPoX0McbYn0TxILzZ8RzqaTJP3T0Q9wtFgW1XOkTvTX2ZajND/H2Yv6MsSGWPLPYbqF62wDq8+BKAnLW8DpMiSRqannOCQa2AThulNkH2hrQKpR30M/h5EoAKdgHcrUpudAyyYIlx1Pl7pRicyihjPL8ihGMtXeO/PgVD+kii6Zb2L+eT3YN1H46nc2fCn0+iEgWQtfyj/dbAV5pNzdJfbzWWSr7oVvIWRftn6eITV82a574f1L0gPY2K4fJgCWHX03IJEzgNQhPE+shNfyrlB3MyQ1YFkOi3EVTk9jWQ4KgK34XuYkPYBY0QBsJTwBu0zIU4mqjyFJDYBljzyWqB7FI5YCimdl6oNI/gCwDbYyPdPcsnYyiwKAo7IWEEvr/awslVQpVkKnamyxTzSDRY8WqiFCCang77fJUkGXLOvTJalCXTqfIkp0yaNo0mi+ZArrowBHpgsmUbheQqHXGc5M385S6AFD8gcAzJfiUciPAoBIetwxCSYgNsD+vgDgmygPlyQR6RQA91E3o9sp1aiaxNaRSIfbiuQB1S/bx6JXD7NWvux5ydlGr59Flb6shs8gRwf6R/lB0bIaFM4xbA/6BwkomlRTaDs7IfWgfoygSierGuOcXdabfWIlKBQNqx4D2S68mcI7kQw/qB41PRJiF30v5AukseIxlO0yP4DYsjqPhXeP9VmO2jQYYofwLLGmC3EcxDb+EeCejfVpqMUBgE0PZpo4hiU98t8GdSvVb87sIJHklMEmEZ7ECnyTuoIkQwGIj0cFII5hM+oSYi08lQe+bIpXrBWkir8DhfoCMvGKuY2qct7ISKYWI2ucWlaJKU2VrTLfwN6Hl4Qmfa+1BanfCsBIggSpQF86SgE3PCShKfbzAKyESnKW6AqxtN4hSqhazoYkoQJO0SSxFX5ey7KzrG9gKZ5arOzHiCaAYi9BrIhX3DDKQguS5AdIkgAro5LYDkHdjqrlFHg0UJ0NkwS2TeOO6RpTCwrAOQpsi8YDoNmWgkITjgYtg42SoHD90sUW9j1laxtsIhkUcksy7HvmYQv7nrKA5ncq7S8M+OXaA8YtCgDM4hZ0XV4LqmZRAGDeLwDGvRbki3upNsAsblkURrQku/z7I0n1BzlJcvpzmMQ/yZL4F1l2Vv8WXwrvtfw6t2RmWd7OfdzrZpbXmMQhNWDZ091qu+jgmCtwdKHXNzouiuOcfUh9n+0RwgX+PkjXpEGoYHvR32e7hqNOQOpFfRtck0bxwCEJykaBv098AipYyQxYAdVtzkviQEYyAYiC6TbHJccwE5AaNoG/zXaJSaPMbUZA9UTAMiiAs98kWd7OvVSvtyqZt3uNMHALkmCumD2xGFyXk77wJUmv2767W2CW3/3zHGvpS6nXbZakAvDLom+yFE6PETKT2KhbTCI5AV9WdcshWW8WWyJbfYOJLBjW15ZT4jOzDHoNAXzZ7kUmMZ9xCnzL0WITB12vsqzvNWrBl+UZFIYWK9EADj6CQqwEBcSKr3wTa5vEtyDVPADEp2A5KABIJapCpHCOV5yVoB4EtjIhPytTZiniAB+FPD3EUQoobpU120RBNDfFwg/KvFESnaW1hW3yTj+opmHmDhQGxJIuHTUNwHTTTST5g2fxFY9yrE0AEFv2ClosSQ/heR8rWXEWdMmyvma24QXEzDdFkkqy3eeQzKWAokktSKIfAIg9DMkfSE0cZWqLEg2TTYUlURgKpyQgtyTnloMMuGuDoRRAJH8AwOyUFw7JWkAkdUsi1wdYgVPiAeCtAJidrYVNokuWHg0bSa/ux89O6ZzlX7arJlStaknMg75do6p82csKQq14CIT6STzKkQP467zAuEH1Bbp0shpUFOhsE6zXUVcsR537eRQtq0HhuJOvnLcLqmBSJShg6zcPQFWKdwsKxZNVjVt4yXSr1VWCQtGw6nGPKQnWEu+hYX8Tw/6D6lHTdzkF4WbNsYb7URXSMxhW/W02yfQktjbfxkjWwvkMR8txA7RtzxAfIAlCAb/7oNNQ5x1OAVVh5CtSbS3EOxyS6UFY9wWON2N7hqkfFQB7wXqBkazDxX5GMgGIkik7hkAShOeAhC/z5T2igIXFDaqHab3oFKzAKdEALEedgCSYm1K/OTsFoSHKNskMIA6jAQrXcdYsDhAAI/GDWUloOvuFjFIloxSAhApIw0BG1XL0owKsaBJZkQaSZAI4qgeiaGqxDR/RBByiVXSKVuCU+IE0DMW+BTKNJPFAElFJKA7AIaFGGgU4ZFQtp+QHOCVUlvJJYGWcsIn8MB44G6YWK/BombaGVXA0zDAi4ryLbkGsBAXgEOmW+QIkmR1kvg6xEBQAWJltmARbgwYOiQfcPqQCbBZ2t2ceHR3JH4XiL8Pu3O9OeiCS3J1zO8kAaSTD7pzbSX4AIHJ3zv2SQWFksywKuVkW9DXorlBV6K0gN/jv4lv/Jd7OuaVwkEMs+gbm7Zxb+pld9zhYdAAiqQbYSD1eZFH3ilx7xBJXIJF6gEjO47GqO5G+R6pQPZip+T7mqulfQD2Wd4nkWnv/flxm3tny6rO8srcCjAPM/gHw/rwAmLfC+/Nq+7hsArD87k4BMG/g+4H5JYPTgHllbyWYgSSJJOkBRHrAkrqHJTVw0AORqyHpsZHUQCS/JHWThiU5A78k6RUQuVpyOlhUhtTARspOMpQ2FmeAJLCRa4+DnIFIKkOGSJIqkfQAy0G1IWWWxRVIDAe5nqXJkisQSd3iS7EUYApHvxVIFeYfkgwCTn1WxFIAyBDJ9SjpjfSFqRPJlyWpBtGGjUqw9pmRyB9LUmUkV5uyoDpFci0Y0gNpsOCy3ZHUWXhHMnQgOYEkkEgNFmcY0gPoRHJGJDUiVyCSeiSNgySQKgq2iyWpEemBk5wK+66uWJdEUpeMU4VpJGAjPRDJKQNAsuVnSQXjlMQD6KBrZZQAmOUupyS1FT1ys8SKHsEDqWAS81GUYG1TPTQAk5gXUFkvCKpiWb5b7BMAWJZHCQqVSIY93S+RaAsKQCTDHgcJ+0uhYkkPxIrqkSSUeSBesu8vBcCQQeEk515JNKOcbeQki5lZlIAjKIAMMIuSaBQtOaODLwWAmVk6HAKQnEzKIll6qy/JKQuw/TQs6RFJ1baRU49QoraZJde2k5xhWGFiRlIVWNTYSLpEUvfxS8pITl1WmCQDSQ1YVrPQdpB0qZBIMpCrITllpoRCsVNR96NLbCO1KQRSbyTbNlYnnNla0RIPmEJqOkuhZPoYVkUxW1GIIl05SY2axpE5chagMAFIJP1BwpAeMORa0NlJ0gMkdQEkVQkpS6RGqm3ZjETSH7WNQVUsA/Am+XMyAIjkaskZiUQxkvQAYElqSw9E/gCI1IBlQGZJKiAJIj2qluS6kQonfQmRpIYlqU9SG9IDi0J9UQDebgEWBcC4Fw5ygnWvkt3DR2V4uwUwALAAgFEAYFQB9qUAWPdCdVE1WLcARgFYUHe/LwD294VIKjincHkkNcYmiTuTxJCG/5gv6Qcwi0sk8c8wyy+HsCz6f8bGor7uKOl/RixhFI/RI/1dUuFngC0Lajjr1F1iFjCgiWRQ+HdakrsaAVgU/qlmURACAFZQOCBOBAAA8CsAnQEqLQG5AD5RIo9FI6IhEjveADgFBLO3cGCr/IM9L1Z8F/t7+1WjK7AaYFhX8f/ADvIPwA/ADpDP4B+AGx/7P/lVv4B+AH7///+9eFu2WPqX5KcKIZK9Un2b8jvZL/Vfyq+QG2A8wH6geth6EfJV9CX2D/QA/WD0x/2V+EjyadXXVyxm12x5NHy7acQKQdRKsnSlARmAw8/CD8plTsSA3t3XIVm/Q0ja8bNqxtWWxOfnxzENZ2uO7s3V/bHgvUZimmJptzDk85zxz3tf2xeVsmk/mpejYejllz81NTPg2BWczEGxCLl+qjfc05i1qMfh2Fn/hv0hwlmmftldt6d8AwTBzvFbts4wQU1gqeTjSIazerVTkK36og6jrEUpK+OG965XM4Qjk9YI0qG8EH8VtIp92Xbw8Y5VDl836F8RFfspIEy2Gk+V/8kakFwM/TZCWy14UATLyqcV+YgZjeQp0b2QwOkAAP455BDSzJ8GfU8RaR7AIkLYf5UGwtPBMzoYEWaCwVVNO9/3KD83vm35QpuPVYHuUhyaDFh4p1+UvEb6SRqkdoPaSAFJdww6J481vjInPh7zJ84PdvBgXt/rGIgNkSRpTCBkRV9EKlMIGF8arj4NrQi71rqjCmFsjW4o+bOX/+3zF87ZvXi6eob++c2XCDjIuX0seIZDGI4rHJkYMf58n15Oh/6Yytv6e5H7F7Va+mEQMDjlnIUdiKc4QK+19VdRTrfZ5bvvh+DwyJP4x6d8JI1qns8a6LaFEJy9Zqv5bxMYuCcW6us7Y9or5yjhdR2STlqH04bxoCz6X4El/oYxOfYL/woVDbXQE7j8JzpLyoMKNe4l96jiXH+8We/1UCR8SNfWLf6SyLM3A4s+JNRjYELZG/JXOE3lroGnwENy5i/uulqxPIvDX6JH6l6Z1fsQ9IUJHsHoQlcnyiffaDE/Z+rC/a+Cv/DXPcCsEAexiD3a9fpIzx563/PMF8YayMnO9DhsfFgh5EiyHr6MDoEnsO5HyYnFAwlDcyCSmTVLsmkHWOivZWBpsljd5udVkNV+TuKPZO6b0LhDKqCpkvxXLxA3wO3yJLwS1so1wwvPuRJmTNGwJtUZfHhoDIOmeKlflbNTIynWiEWo9kGR4kBcT0fee59D1b43eRsvrqTrnDmKLMmUQxCNiMoh6/b+dSl07cQQZTlIoLfdsmacGniadbLCDagTWWN446PW7kZDLeGhLlLSZzXJynEdz1QEtPF/I7vxNJh8nfUYOU88a+5kj/xm3dS5glzH1sCP+ZdxB/ZbvcOhOPZ9fXh+hhGFFoQFMblgXtNSrwHcKCxkNcNTS2H/mgnywzpKr5KYxNz1ryxlOgJLf1KN27jOytKtRgmfE8L/2eg/xQTlt7O781Ti9Q+lfaBM32ytk/8YFWZEv/Gv0h0crJawwTVNPokc8PGOLbGNFvkIBUFzBYAF6JYCeDKVJpCQAA==" alt="Pal's Park" width="301" height="185" />
+			</div>
+		</div>
+		<div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+	</div>
+	<div class="wrap">
+		<div class="meta">
+			<div><small>Prepared for</small><strong>The Pal's Park Team</strong></div>
+			<div><small>Prepared by</small><strong>Jordan Latz</strong></div>
+			<div><small>Date</small><strong>December 2026</strong></div>
+			<div><small>Opening</small><strong>February 2027</strong></div>
+		</div>
+	</div>
+</header>
+
+<main>
+	<section>
+		<div class="wrap">
+			<div class="head">
+				<div class="label">Already handled</div>
+				<h2>No charge, nothing to pick.</h2>
+			</div>
+			<div class="done">
+				<div>
+					<span class="tag green">On your preview</span>
+					<h3>Header logo with the tagline</h3>
+					<p>The "Play. Jump. Party." logo is now at the top of every page, sized for the sticky header and for phones. No charge.</p>
+				</div>
+				<div>
+					<span class="tag green">On your preview</span>
+					<h3>Coming Soon line in the hero</h3>
+					<p>Your Coming Soon message is centered under the hero buttons on Home, ready to review. Included, no charge.</p>
+				</div>
+				<div>
+					<span class="tag purple">Included</span>
+					<h3>Search listing text</h3>
+					<p>I'll update your page titles and the description Google shows so they match a February opening. No charge.</p>
+				</div>
+				<div>
+					<span class="tag cream">You can do this</span>
+					<h3>New photos in February</h3>
+					<p>Every photo on the site swaps in through your CMS. The how-to guide that comes after the invoice is paid walks through it.</p>
+				</div>
+			</div>
+			<div class="previewbar">
+				<p>See the new logo and the Coming Soon line on your preview now.</p>
+				<a class="btn" href="https://pals-park-git-post-launch-cleanup-pal-s-park.vercel.app?_vercel_share=HgbNwaiIvkZadH2WMGWL1Q5DTjNuhmAy" target="_blank" rel="noopener">Open the preview</a>
+			</div>
+		</div>
+	</section>
+
+	<section>
+		<div class="wrap">
+			<div class="head">
+				<div class="label">What's new</div>
+				<h2>Four items, each priced on its own.</h2>
+				<p class="sub">Every option below stands alone. Reply with the codes you want, like "1A, 2B, 3B", and I'll take it from there. Everything is built mobile first and checked at phone width.</p>
+			</div>
+
+			<!-- ITEM 1 -->
+			<div class="item" id="gift-cards">
+				<div class="item-head">
+					<div class="num n1">1</div>
+					<div>
+						<h3>Gift Cards</h3>
+						<p>Search engines can't see inside Rhomb, so right now gift cards don't show up anywhere on your own site. This puts them there, using the copy you sent.</p>
+						<span class="where"><b>Where:</b> What We Offer, after Birthday Parties</span>
+					</div>
+				</div>
+				<div class="opts two">
+					<div class="opt">
+						<div class="code">1A</div>
+						<h4>Gift Cards section</h4>
+						<div class="price">$175</div>
+						<div class="pnote">One-time, built to launch with the rest</div>
+						<ul>
+							<li>New section with "Give the gift of fun!" and your details as a short, easy-to-scan list</li>
+							<li>Buy and Redeem buttons that open Rhomb</li>
+							<li>A Gift Cards button added to the "Jump to" row</li>
+							<li>Edit the wording yourself in the CMS, with an on/off switch</li>
+						</ul>
+					</div>
+					<div class="opt addon">
+						<div class="code">1B &nbsp;·&nbsp; Add-on to 1A</div>
+						<h4>Gift Cards on the Home page</h4>
+						<div class="price">+$75</div>
+						<div class="pnote">Needs 1A</div>
+						<ul>
+							<li>A short gift card line and button on Home, so gift cards are on the page most visitors see first</li>
+							<li>Edit it yourself in the CMS</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+
+			<!-- ITEM 2 -->
+			<div class="item" id="coming-soon">
+				<div class="item-head">
+					<div class="num n2">2</div>
+					<div>
+						<h3>Coming Soon Messaging</h3>
+						<p>Your Coming Soon message is already under the hero buttons on the preview. If you want it on every page and editable by you, there's an upgrade.</p>
+						<span class="where"><b>Where:</b> A: under the hero buttons on Home, on the preview now &nbsp;·&nbsp; B: top of every page</span>
+					</div>
+				</div>
+				<div class="opts two">
+					<div class="opt free">
+						<div class="code">2A</div>
+						<h4>Coming Soon line in the Home hero</h4>
+						<div class="price">Included</div>
+						<div class="pnote">Already on your preview, no charge</div>
+						<ul>
+							<li>Your message, centered under the hero buttons on Home</li>
+							<li>On your preview now. Once you choose, I build it into the CMS so you can edit it or turn it off</li>
+						</ul>
+					</div>
+					<div class="opt rec">
+						<div class="badge">Recommended</div>
+						<div class="code">2B</div>
+						<h4>Announcement bar on every page</h4>
+						<div class="price">$150</div>
+						<div class="pnote">Replaces the hero line</div>
+						<ul>
+							<li>Slim bar at the very top of every page, so visitors who land on What We Offer or Contact see it too</li>
+							<li>Optional link, like a button to follow you or join the email list</li>
+							<li>Edit the wording or turn it off in the CMS</li>
+							<li>Short version needed so it fits on a phone</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+
+			<!-- ITEM 3 -->
+			<div class="item" id="field-trips">
+				<div class="item-head">
+					<div class="num n3">3</div>
+					<div>
+						<h3>Field Trips</h3>
+						<p>Rhomb has no field trip product, so the site has to carry the details and the requests itself. You can start with a section, or give field trips a page that has room to grow.</p>
+						<span class="where"><b>Where:</b> A: What We Offer, after Birthday Parties &nbsp;·&nbsp; B: a new page in the main menu</span>
+					</div>
+				</div>
+				<div class="opts two">
+					<div class="opt">
+						<div class="code">3A</div>
+						<h4>Field Trips section</h4>
+						<div class="price">$225</div>
+						<div class="pnote">Requests come in by email</div>
+						<ul>
+							<li>New section on What We Offer with days and hours, group size, price per child, chaperone details and snack info</li>
+							<li>A resources area for teachers and chaperones, with download buttons they can print or pass around to staff</li>
+							<li>Use the Waiver, Terms and FAQs already on the site, or have an overview made just for teachers and chaperones</li>
+							<li>New PDFs are not included in this price and are quoted separately</li>
+							<li>"Request a Field Trip" button that emails pal@palsparkwi.com</li>
+							<li>A Field Trips button in the "Jump to" row</li>
+							<li>Edit it yourself in the CMS</li>
+						</ul>
+					</div>
+					<div class="opt rec">
+						<div class="badge">Recommended</div>
+						<div class="code">3B</div>
+						<h4>New Parties and Field Trips page</h4>
+						<div class="price">$375</div>
+						<div class="pnote">Birthday Parties and Field Trips together</div>
+						<ul>
+							<li>Birthday Parties moves off What We Offer onto the new page, with a short summary and link left behind</li>
+							<li>Field Trips joins it, with room for more copy, pricing and details as your plans grow</li>
+							<li>Same resources area for teachers and chaperones, using your existing PDFs or new ones made for them. New PDFs are quoted separately</li>
+							<li>Its own menu item, page title, search listing and sitemap entry</li>
+							<li>Edit everything yourself in the CMS</li>
+						</ul>
+					</div>
+				</div>
+				<div class="subhead">Add a request form (works with 3A or 3B)</div>
+				<div class="opts two">
+					<div class="opt addon">
+						<div class="code">3C &nbsp;·&nbsp; Add-on</div>
+						<h4>Field Trip Request form</h4>
+						<div class="price">+$200</div>
+						<div class="pnote">Instead of requests by email</div>
+						<ul>
+							<li>Form for organization, contact, preferred dates, number of children, ages and chaperones</li>
+							<li>Requests land in your CMS inbox and email you, so nothing gets buried</li>
+							<li>The sender gets an on-brand confirmation email</li>
+						</ul>
+					</div>
+					<div class="opt addon">
+						<div class="code">3D &nbsp;·&nbsp; Add-on to 3B</div>
+						<h4>Party Inquiry form</h4>
+						<div class="price">+$150</div>
+						<div class="pnote">Needs 3B. Booking stays in Rhomb</div>
+						<ul>
+							<li>For questions, large groups and combining both rooms</li>
+							<li>Same inbox, email and confirmation as the field trip form</li>
+						</ul>
+					</div>
+				</div>
+				<p class="reason">Why 3B: What We Offer is already a full page, and clients usually find they have more to say about parties and field trips once people start asking. A page of their own gives you the space, and the forms in 3C and 3D give you complete requests instead of back-and-forth emails.</p>
+			</div>
+
+			<!-- ITEM 4 -->
+			<div class="item" id="play-features">
+				<div class="item-head">
+					<div class="num n4">4</div>
+					<div>
+						<h3>Play Features List</h3>
+						<p>Jumping pillow, obstacle course, turf area, life-sized blocks and tiles, and age-based play areas. Right now nothing on Home says what's inside. I'd place it just below the Coming Soon line, so the buttons stay first on phones.</p>
+						<span class="where"><b>Where:</b> Home, below the Coming Soon line</span>
+					</div>
+				</div>
+				<div class="opts two">
+					<div class="opt">
+						<div class="code">4A</div>
+						<h4>Feature pills</h4>
+						<div class="price">$125</div>
+						<div class="pnote">Clean and quick to scan</div>
+						<ul>
+							<li>A "What's Inside" row of rounded pills in your brand colors</li>
+							<li>Add, remove or reorder features in the CMS</li>
+							<li>Long names wrap cleanly on phones</li>
+						</ul>
+					</div>
+					<div class="opt">
+						<div class="code">4B</div>
+						<h4>Icon cards</h4>
+						<div class="price">$225</div>
+						<div class="pnote">A bigger, more visual look</div>
+						<ul>
+							<li>Each feature gets its own icon, adjusted to match your brand, in a card row</li>
+							<li>Add, remove or reorder features in the CMS</li>
+							<li>Cards stack two across on phones</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section>
+		<div class="wrap">
+			<div class="bundle-wrap">
+				<div class="label">Suggested bundle</div>
+				<h2>Do it all together and save.</h2>
+				<div class="bundle-grid">
+					<ul class="bundle-list">
+						<li><span><em>1A + 1B</em>Gift Cards section and Home mention</span><span>$250</span></li>
+						<li><span><em>2B</em>Announcement bar on every page</span><span>$150</span></li>
+						<li><span><em>3B</em>Parties and Field Trips page</span><span>$375</span></li>
+						<li><span><em>3C</em>Field Trip Request form</span><span>$200</span></li>
+						<li><span><em>4A</em>Play features pills</span><span>$125</span></li>
+					</ul>
+					<div class="bundle-price">
+						<div class="was">Priced separately: <s>$1,100</s></div>
+						<div class="now">$950</div>
+						<div class="save">You save $150</div>
+						<p>One approval, one build, one go-live. It applies when all five pieces above are approved together by December 21, with the copy for each confirmed final in writing before I start.</p>
+					</div>
+				</div>
+			</div>
+
+			<div class="byo">
+				<div class="label">Build your own</div>
+				<h2>Want a different mix? Pick your pieces.</h2>
+				<div class="byo-grid">
+					<div>
+						<p>Choose any combination from the list and send me the codes. I'll send back one price for exactly that set, priced as its own bundle, so you only pay for what you want.</p>
+						<ul class="rules">
+							<li>1B needs 1A</li>
+							<li>2B replaces the hero line already on your preview</li>
+							<li>3A or 3B, not both</li>
+							<li>3C works with either. 3D needs 3B</li>
+							<li>4A or 4B, not both</li>
+						</ul>
+					</div>
+					<div class="pickbox">
+						<ul>
+							<li><i></i><b>1A</b><span>Gift Cards section</span><span>$175</span></li>
+							<li><i></i><b>1B</b><span>Gift Cards on Home</span><span>+$75</span></li>
+							<li><i></i><b>2B</b><span>Announcement bar on every page</span><span>$150</span></li>
+							<li><i></i><b>3A</b><span>Field Trips section</span><span>$225</span></li>
+							<li><i></i><b>3B</b><span>Parties and Field Trips page</span><span>$375</span></li>
+							<li><i></i><b>3C</b><span>Field Trip Request form</span><span>+$200</span></li>
+							<li><i></i><b>3D</b><span>Party Inquiry form</span><span>+$150</span></li>
+							<li><i></i><b>4A</b><span>Feature pills</span><span>$125</span></li>
+							<li><i></i><b>4B</b><span>Icon cards</span><span>$225</span></li>
+						</ul>
+					</div>
+				</div>
+				<p class="byo-foot">Reply with your codes and I'll price your bundle.</p>
+			</div>
+		</div>
+	</section>
+
+	<section>
+		<div class="wrap">
+			<div class="head">
+				<div class="label">What I need from you</div>
+				<h2>Answers that unblock the build.</h2>
+				<p class="sub">Send these back with the options you picked by December 21. Nothing starts until the copy is final.</p>
+			</div>
+			<div class="qs">
+				<div class="q">
+					<h3><span style="background:var(--purple)">1</span>Gift Cards</h3>
+					<ul>
+						<li>The Rhomb link to buy a gift card</li>
+						<li>The Rhomb link to redeem one</li>
+					</ul>
+				</div>
+				<div class="q">
+					<h3><span style="background:var(--red)">2</span>Coming Soon</h3>
+					<ul>
+						<li>Keep the hero line (2A) or upgrade to the announcement bar (2B)?</li>
+						<li>A short version of the message, about 12 words, if you choose 2B</li>
+						<li>Where should "follow us for updates" point: Facebook, Instagram or the email signup?</li>
+					</ul>
+				</div>
+				<div class="q">
+					<h3><span style="background:var(--yellow);color:var(--ink)">3</span>Field Trips</h3>
+					<ul>
+						<li>3A (a section) or 3B (a new page)? Add a form, or requests by email?</li>
+						<li>Your copy says 8 to 10 adults per child. I'm reading that as 1 adult for every 8 to 10 children. Is that right?</li>
+						<li>Do chaperones pay, or come in free? Do they sign a waiver?</li>
+						<li>How do parents sign the waiver for each child: in Rhomb, or the printed PDF?</li>
+						<li>How do groups pay, since Rhomb has no field trip product?</li>
+						<li>If you choose 3B, anything else you'd like on the page for parties or field trips</li>
+					</ul>
+				</div>
+				<div class="q">
+					<h3><span style="background:var(--green);color:var(--ink)">4</span>Play Features</h3>
+					<ul>
+						<li>4A or 4B?</li>
+						<li>Confirm the five features and their order, with the exact names you want shown</li>
+					</ul>
+				</div>
+				<div class="q wide">
+					<h3>Before I start</h3>
+					<ul>
+						<li>Look at the preview and confirm the logo and the Coming Soon line are good to go live</li>
+						<li>Confirm in writing that the copy for every item you picked is final</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="strip">
+				<div><strong>You own it forever</strong>Everything I build is yours.</div>
+				<div><strong>No monthly fees</strong>One price per item, nothing recurring to me.</div>
+				<div><strong>Talk to me directly</strong>No tickets, no bots, no middleman.</div>
+			</div>
+		</div>
+	</section>
+
+	<div class="cta">
+		<div class="wrap">
+			<div>
+				<div class="label">Next step</div>
+				<h2>Pick, answer, and I'll get it scheduled.</h2>
+				<ol class="steps">
+					<li>Reply by December 21 with the option codes you want: the suggested bundle, or your own mix.</li>
+					<li>Send your answers to the questions above, and confirm the copy is final.</li>
+					<li>I send one invoice for the full amount.</li>
+					<li>Once it's paid, I schedule the work and let you know when it's live.</li>
+				</ol>
+			</div>
+			<div class="contact">
+				<div class="name">Jordan Latz</div>
+				<a href="mailto:jordan@latzwebdesign.com">jordan@latzwebdesign.com</a>
+				<a href="tel:7156305689">(715) 630-5689</a>
+			</div>
+		</div>
+	</div>
+</main>
+
+<footer>
+	<div class="wrap">Pal's Park &nbsp;|&nbsp; Website Additions &nbsp;|&nbsp; Latz Web Design</div>
+</footer>
+
+</body>
+</html>
