@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Final Invoice | Pal's Park | Latz Web Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #6D3A77;
+    --secondary: #91C560;
+    --dark: #211E1E;
+    --light: #FFFFFF;
+    --primary-soft: rgba(109,58,119,0.08);
+    --primary-line: rgba(109,58,119,0.16);
+    --dark-soft: rgba(33,30,30,0.68);
+    --dark-faint: rgba(33,30,30,0.10);
+    --secondary-soft: rgba(145,197,96,0.18);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--light);
+    color: var(--dark);
+    font-family: 'Rubik', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Rubik', sans-serif;
+    font-weight: 600;
+    margin: 0;
+    color: var(--dark);
+  }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------- masthead ---------- */
+  .masthead {
+    background: var(--primary-soft);
+    border-bottom: 4px solid var(--secondary);
+    padding: 48px 0 44px;
+  }
+  .masthead-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  .masthead-top img {
+    width: 150px;
+    height: auto;
+    display: block;
+  }
+  .doc-label {
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--light);
+    background: var(--primary);
+    padding: 7px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .eyebrow {
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 12px;
+  }
+  .masthead h1 {
+    font-size: 38px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .masthead-sub {
+    max-width: 50ch;
+    margin: 16px 0 0;
+    font-size: 17px;
+    color: var(--dark-soft);
+  }
+
+  /* ---------- doc-control strip ---------- */
+  .doc-control {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    border: 1px solid var(--primary-line);
+    border-radius: 10px;
+    margin: 36px 0 0;
+    overflow: hidden;
+  }
+  .doc-control > div {
+    padding: 18px 20px;
+  }
+  .doc-control > div + div {
+    border-left: 1px solid var(--primary-line);
+  }
+  .dc-label {
+    font-weight: 600;
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+  .dc-value {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .dc-value strong { font-weight: 600; }
+  .dc-value .muted { color: var(--dark-soft); font-size: 14px; }
+  .dc-amount {
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 1.2;
+    color: var(--primary);
+  }
+  .status-pill {
+    display: inline-block;
+    font-weight: 600;
+    font-size: 13px;
+    color: #3f6b17;
+    background: var(--secondary-soft);
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+
+  /* ---------- price table ---------- */
+  .section-title {
+    font-size: 20px;
+    margin: 44px 0 14px;
+  }
+  .price-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .price-table th {
+    text-align: left;
+    font-weight: 600;
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dark-soft);
+    padding: 0 0 10px;
+    border-bottom: 2px solid var(--dark);
+  }
+  .price-table th:last-child,
+  .price-table td:last-child {
+    text-align: right;
+    white-space: nowrap;
+    padding-left: 20px;
+  }
+  .price-table td {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--dark-faint);
+    vertical-align: top;
+  }
+  .item-name {
+    font-weight: 600;
+    font-size: 16px;
+  }
+  .item-desc {
+    margin-top: 4px;
+    font-size: 14.5px;
+    color: var(--dark-soft);
+  }
+  .item-price {
+    font-weight: 600;
+    font-size: 16px;
+  }
+  .price-table tr.note-row td {
+    padding: 12px 0;
+    font-size: 14.5px;
+    color: var(--dark-soft);
+  }
+  .price-table tr.note-row td:last-child { color: var(--dark-soft); }
+  .price-table tr.total-row td {
+    border-bottom: none;
+    border-top: 2px solid var(--dark);
+    padding-top: 16px;
+    font-weight: 600;
+    font-size: 18px;
+  }
+  .price-table tr.total-row td:last-child {
+    color: var(--primary);
+    font-size: 24px;
+  }
+  .included {
+    color: #3f6b17;
+    font-weight: 600;
+  }
+
+  /* ---------- callout ---------- */
+  .callout {
+    margin: 40px 0 0;
+    background: var(--primary-soft);
+    border-left: 4px solid var(--primary);
+    border-radius: 0 8px 8px 0;
+    padding: 22px 24px;
+  }
+  .callout h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+  }
+  .callout p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--dark-soft);
+  }
+  .callout p + p { margin-top: 10px; }
+
+  /* ---------- payment block ---------- */
+  .pay {
+    margin-top: 56px;
+    background: var(--primary);
+    color: var(--light);
+    padding: 64px 0;
+    text-align: center;
+  }
+  .pay h2 {
+    color: var(--light);
+    font-size: 28px;
+  }
+  .pay p {
+    color: rgba(255,255,255,0.8);
+    max-width: 44ch;
+    margin: 12px auto 0;
+    font-size: 15px;
+  }
+  .pay-btn {
+    display: inline-block;
+    margin-top: 28px;
+    background: var(--secondary);
+    color: var(--dark);
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    padding: 16px 36px;
+    border-radius: 6px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .pay-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+  }
+  .pay-btn:focus-visible {
+    outline: 2px solid var(--light);
+    outline-offset: 3px;
+  }
+  .pay-icons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+  }
+  .pay-icons img {
+    height: 26px;
+    width: auto;
+    display: block;
+    filter: brightness(0) invert(1);
+    opacity: 0.85;
+  }
+  .ach-note {
+    max-width: 52ch;
+    margin: 22px auto 0;
+    font-size: 13px;
+    color: rgba(255,255,255,0.72);
+  }
+
+  /* ---------- footer ---------- */
+  footer {
+    padding: 40px 0 52px;
+    text-align: center;
+  }
+  footer img {
+    height: 42px;
+    width: auto;
+    display: block;
+    margin: 0 auto 10px;
+  }
+  .tag {
+    margin: 0;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    color: var(--dark-soft);
+  }
+
+  @media (max-width: 600px) {
+    .wrap { padding: 0 20px; }
+    .masthead { padding: 36px 0 32px; }
+    .masthead-top { margin-bottom: 28px; }
+    .masthead-top img { width: 120px; }
+    .masthead h1 { font-size: 30px; }
+    .doc-control { grid-template-columns: 1fr; }
+    .doc-control > div + div { border-left: none; border-top: 1px solid var(--primary-line); }
+    .pay { padding: 52px 0; }
+    .pay h2 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="masthead-top">
+      <img src="data:image/webp;base64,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" alt="Pal's Park" width="301" height="185">
+      <span class="doc-label">Invoice</span>
+    </div>
+    <div class="eyebrow">Final Invoice</div>
+    <h1>Your site is live, Allison &amp; Alex.</h1>
+    <p class="masthead-sub">This is the final balance for the Pal's Park website build. Once it's paid, the site is fully yours.</p>
+
+    <div class="doc-control">
+      <div>
+        <div class="dc-label">Bill To</div>
+        <div class="dc-value"><strong>Pal's Park LLC</strong><br>Allison Hewett<br><span class="muted">ballison890@gmail.com</span></div>
+      </div>
+      <div>
+        <div class="dc-label">Amount Due</div>
+        <div class="dc-amount">$1,625.00</div>
+      </div>
+      <div>
+        <div class="dc-label">Status</div>
+        <div class="dc-value"><span class="status-pill">Final balance</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2 class="section-title">What's included</h2>
+  <table class="price-table">
+    <thead>
+      <tr><th>Item</th><th>Amount</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <div class="item-name">Website Design &amp; Development (2-page site)</div>
+          <div class="item-desc">Custom 2-page site: Who We Are &amp; Why + Everything We Offer. Design, custom build, custom CMS, mobile-first responsive, Rhomb integration, Vercel hosting setup, SEO.</div>
+        </td>
+        <td class="item-price">$3,250.00</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="item-name">Coming Soon page + FAQ section</div>
+          <div class="item-desc">Founders Club email capture page and condensed FAQ on Page 1.</div>
+        </td>
+        <td class="item-price included">Included</td>
+      </tr>
+      <tr class="note-row">
+        <td>Deposit received (Jul 6, 2026)</td>
+        <td>&minus;$1,625.00</td>
+      </tr>
+      <tr class="total-row">
+        <td>Balance Due</td>
+        <td>$1,625.00</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <h3>Once this clears</h3>
+    <p>We'll send over your CMS access along with a short guide, so you can update the site yourself whenever you need to.</p>
+    <p>No monthly fees to us. No templates. You own it forever.</p>
+  </div>
+</main>
+
+<section class="pay">
+  <div class="wrap">
+    <h2>Ready when you are.</h2>
+    <p>Pay securely through PayPal. Card, PayPal balance, or bank transfer all work.</p>
+    <a class="pay-btn" href="https://www.paypal.com/invoice/p/#GQRWF7YREFDZJ4PL" target="_blank" rel="noopener noreferrer">Pay Final Invoice &rarr;</a>
+    <div class="pay-icons" aria-label="Accepted payment methods">
+      <img src="/images/payment-icons/cc-visa.svg" alt="Visa">
+      <img src="/images/payment-icons/cc-mastercard.svg" alt="Mastercard">
+      <img src="/images/payment-icons/cc-amex.svg" alt="American Express">
+      <img src="/images/payment-icons/cc-discover.svg" alt="Discover">
+      <img src="/images/payment-icons/cc-paypal.svg" alt="PayPal">
+    </div>
+    <p class="ach-note">Heads up: PayPal now offers Pay by Bank (ACH) at checkout, which has a lower fee than card. Takes a few extra days to clear versus instant with a card.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="/images/internal-logos/black.png" alt="Latz Web Design">
+    <p class="tag">No fluff. Just results.</p>
+  </div>
+</footer>
+
+</body>
+</html>
