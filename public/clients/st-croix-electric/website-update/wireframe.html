@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<meta name="color-scheme" content="light" />
+<title>St. Croix Electric · Site Wireframes | Latz Web Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#15171C;
+    --ink-soft:#20232B;
+    --paper:#F5F6F8;
+    --surface:#FFFFFF;
+    --border:#E1E5EC;
+    --border-soft:#EBEEF3;
+    --text:#1B2333;
+    --text-muted:#5B6472;
+    --text-faint:#8992A0;
+
+    --yellow:#F5B800;
+    --yellow-ink:#7A5600;
+    --yellow-soft:#FFF5D6;
+
+    --gray:#919297;
+    --gray-soft:#F2F2F3;
+
+    --green:#16A34A;
+    --green-soft:#F0FDF4;
+
+    --radius-s:6px; --radius-m:10px; --radius-l:16px;
+    --shadow-card:0 1px 2px rgba(10,12,16,.06), 0 8px 24px rgba(10,12,16,.08);
+    --sidebar-w:288px;
+    --topbar-h:58px;
+
+    --font-serif:'Source Serif 4', Georgia, serif;
+    --font-sans:'Inter', -apple-system, sans-serif;
+    --font-mono:'IBM Plex Mono', 'SFMono-Regular', monospace;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family:var(--font-sans);
+    background:var(--paper);
+    color:var(--text);
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  img{ max-width:100%; display:block; }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress{
+    position:fixed; top:0; left:0; height:3px; width:0%;
+    background:var(--yellow); z-index:500; transition:width .1s linear;
+  }
+
+  /* ===== BACK TO TOP ===== */
+  .backtotop{
+    position:fixed; bottom:26px; right:26px; width:46px; height:46px;
+    border-radius:50%; background:var(--ink); color:var(--surface);
+    border:none; font-size:18px; cursor:pointer; z-index:250;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:var(--shadow-card); opacity:0; pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease;
+  }
+  .backtotop.visible{ opacity:1; pointer-events:auto; }
+  .backtotop:hover{ transform:translateY(-2px); }
+
+  /* ===== SIDEBAR ===== */
+  .sidebar{
+    position:fixed; top:0; left:0; width:var(--sidebar-w); height:100vh;
+    background:var(--ink); display:flex; flex-direction:column;
+    z-index:200; overflow-y:auto;
+  }
+  .sb-top{ padding:28px 24px 20px; border-bottom:1px solid rgba(255,255,255,.08); }
+  .sb-eyebrow{
+    font-family:var(--font-mono); font-size:11.5px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--yellow); margin-bottom:16px;
+  }
+  .sb-markrow{ display:flex; align-items:center; gap:12px; margin-bottom:4px; }
+  .sb-mark{
+    width:38px; height:38px; border-radius:7px; border:1.5px solid var(--yellow);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    font-family:var(--font-mono); font-size:13px; font-weight:600; color:var(--yellow);
+  }
+  .sb-client{
+    font-family:var(--font-serif); font-weight:600; font-size:19px;
+    color:rgba(255,255,255,.95); line-height:1.2;
+  }
+  .sb-sub{
+    font-family:var(--font-sans); font-size:12.5px; color:rgba(255,255,255,.4);
+    margin-top:8px; letter-spacing:.01em;
+  }
+  .sb-nav{ padding:14px 12px; flex:1; }
+  .nav-group-label{
+    font-family:var(--font-mono); font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:rgba(255,255,255,.3); padding:16px 12px 6px;
+  }
+  .nav-link{
+    display:flex; align-items:center; gap:11px; padding:8px 12px;
+    color:rgba(255,255,255,.62); font-size:15px; font-weight:500;
+    border-radius:6px; border-left:2px solid transparent; margin-bottom:1px;
+    transition:all .12s;
+  }
+  .nav-link:hover{ color:rgba(255,255,255,.92); background:rgba(255,255,255,.04); }
+  .nav-link.active{
+    color:#fff; background:rgba(245,184,0,.12); border-left-color:var(--yellow); font-weight:600;
+  }
+  .nav-num{
+    font-family:var(--font-mono); font-size:12.5px; color:var(--yellow);
+    width:18px; flex-shrink:0;
+  }
+  .sb-meta{ padding:14px 24px; border-top:1px solid rgba(255,255,255,.08); }
+  .sb-meta-row{
+    display:flex; justify-content:space-between; gap:10px;
+    font-family:var(--font-mono); font-size:12px; color:rgba(255,255,255,.4);
+    padding:4px 0;
+  }
+  .sb-meta-row b{ color:rgba(255,255,255,.72); font-weight:500; }
+  .sb-footer{
+    padding:18px 24px; border-top:1px solid rgba(255,255,255,.08);
+    font-size:12.5px; color:rgba(255,255,255,.38); line-height:1.8;
+  }
+  .sb-footer strong{ color:var(--yellow); font-weight:700; }
+
+  /* ===== TOPBAR (mobile) ===== */
+  .topbar{
+    display:none;
+  }
+  @media (max-width:1023px){
+    .topbar{
+      display:flex; align-items:center; gap:12px;
+      position:sticky; top:0; height:var(--topbar-h);
+      background:var(--ink); padding:0 16px; z-index:190;
+    }
+    .topbar-burger{
+      width:34px; height:34px; border-radius:6px; border:1px solid rgba(255,255,255,.18);
+      background:transparent; color:#fff; font-size:16px; cursor:pointer;
+      display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    }
+    .topbar-title{ font-family:var(--font-serif); font-weight:600; font-size:14.5px; color:#fff; flex-shrink:0; }
+    .topbar-crumb{
+      font-family:var(--font-mono); font-size:11.5px; color:rgba(255,255,255,.4);
+      overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+      border-left:1px solid rgba(255,255,255,.15); padding-left:12px;
+    }
+  }
+
+  /* ===== DOCBAR (desktop) ===== */
+  .docbar{
+    display:none;
+  }
+  @media (min-width:1024px){
+    .docbar{
+      display:flex; align-items:center; gap:8px;
+      position:sticky; top:0; z-index:150; height:40px;
+      background:rgba(245,246,248,.92); backdrop-filter:blur(6px);
+      border-bottom:1px solid var(--border-soft);
+      padding:0 40px; font-family:var(--font-mono); font-size:11.5px;
+      color:var(--text-faint); letter-spacing:.03em;
+    }
+    .docbar b{ color:var(--text-muted); font-weight:600; }
+  }
+
+  /* ===== BACKDROP (mobile menu) ===== */
+  .backdrop{ display:none; }
+  @media (max-width:1023px){
+    .backdrop{
+      display:block; position:fixed; inset:0; background:rgba(10,12,16,.45);
+      opacity:0; pointer-events:none; transition:opacity .25s ease; z-index:199;
+    }
+    .backdrop.is-visible{ opacity:1; pointer-events:auto; }
+  }
+
+  /* ===== MAIN ===== */
+  .main{ margin-left:var(--sidebar-w); min-height:100vh; }
+  @media (max-width:1023px){ .main{ margin-left:0; } }
+
+  .content{ max-width:980px; margin:0 auto; padding:48px 40px 110px; }
+  @media (max-width:1023px){ .content{ padding:36px 28px 90px; } }
+  @media (max-width:560px){ .content{ padding:28px 18px 80px; } }
+
+  /* ===== COVER ===== */
+  .cover-panel{
+    position:relative; background:var(--surface); border:1px solid var(--border);
+    border-radius:var(--radius-m); padding:3rem 3.2rem; margin-bottom:1.6rem;
+  }
+  @media (max-width:560px){ .cover-panel{ padding:2.2rem 1.5rem; } }
+  .corner{ position:absolute; width:18px; height:18px; border-color:var(--ink); }
+  .corner.tl{ top:-1px; left:-1px; border-top:2px solid var(--ink); border-left:2px solid var(--ink); }
+  .corner.tr{ top:-1px; right:-1px; border-top:2px solid var(--ink); border-right:2px solid var(--ink); }
+  .corner.bl{ bottom:-1px; left:-1px; border-bottom:2px solid var(--ink); border-left:2px solid var(--ink); }
+  .corner.br{ bottom:-1px; right:-1px; border-bottom:2px solid var(--ink); border-right:2px solid var(--ink); }
+
+  .cover-eyebrow{
+    display:inline-block; font-family:var(--font-mono); font-size:11.5px; font-weight:700;
+    letter-spacing:.1em; text-transform:uppercase; color:var(--ink);
+    background:var(--yellow); border-radius:20px; padding:4px 13px; margin-bottom:18px;
+  }
+  .cover-title{
+    font-family:var(--font-serif); font-weight:700; font-size:2.7rem;
+    line-height:1.08; color:var(--ink); letter-spacing:-.01em; max-width:14ch;
+  }
+  @media (max-width:560px){ .cover-title{ font-size:2.05rem; } }
+  .cover-tagline{ font-size:1.02rem; color:var(--text-muted); margin-top:10px; font-weight:500; }
+  .cover-rule{ margin:22px 0 18px; }
+  .cover-rule .thick{ height:2px; background:var(--ink); width:72px; }
+  .cover-rule .thin{ height:3px; background:var(--yellow); width:72px; margin-top:5px; }
+  .cover-desc{ font-size:.97rem; color:var(--text-muted); max-width:62ch; line-height:1.65; margin-bottom:28px; }
+
+  .doc-control{
+    display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--border);
+    border-radius:var(--radius-s); overflow:hidden; max-width:600px;
+  }
+  @media (max-width:680px){ .doc-control{ grid-template-columns:1fr 1fr; } }
+  .dc-cell{ padding:13px 16px; border-right:1px solid var(--border); border-bottom:1px solid var(--border); }
+  .dc-cell:nth-child(4n){ border-right:none; }
+  @media (max-width:680px){ .dc-cell:nth-child(2n){ border-right:none; } .dc-cell:nth-child(4n){ border-right:1px solid var(--border); } }
+  .dc-label{ font-family:var(--font-mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--text-faint); margin-bottom:5px; }
+  .dc-value{ font-size:14.5px; font-weight:700; color:var(--text); }
+  .dc-value.ok{ color:var(--green); }
+  .dc-value.warn{ color:var(--yellow-ink); }
+
+  /* ===== BRAND MARK STAMP ===== */
+  .stamp{
+    position:absolute; top:1.8rem; right:2.2rem; width:150px;
+    border:1px solid var(--border); border-radius:5px; background:var(--surface);
+    box-shadow:var(--shadow-card); padding:.75rem .6rem .6rem; transform:rotate(-4deg);
+  }
+  .stamp__word{
+    font-family:var(--font-serif); font-weight:600; font-size:.66rem;
+    letter-spacing:.02em; color:var(--ink); text-align:center; line-height:1.3;
+  }
+  .stamp__caption{
+    font-family:var(--font-mono); font-size:.56rem; letter-spacing:.06em;
+    text-transform:uppercase; color:var(--text-faint); text-align:center; margin-top:.4rem;
+  }
+  @media (max-width:1023px){ .stamp{ width:100px; top:1.1rem; right:1.1rem; padding:.55rem .45rem .45rem; } .stamp__word{ font-size:.56rem; } }
+  @media (max-width:480px){ .stamp{ width:64px; top:.6rem; right:.6rem; padding:.4rem .3rem .3rem; } .stamp__caption{ display:none; } .stamp__word{ font-size:.46rem; } }
+
+  /* ===== ILLUSTRATIVE NOTE ===== */
+  .illustrative-note{
+    display:flex; gap:11px; align-items:flex-start;
+    background:var(--yellow-soft); border:1px solid var(--ink);
+    border-radius:var(--radius-s); padding:14px 18px; margin-bottom:3rem;
+    font-size:.92rem; color:var(--text); line-height:1.55;
+  }
+  .illustrative-note b{ color:var(--ink); }
+  .illustrative-note .emoji{ font-size:18px; flex-shrink:0; }
+
+  /* ===== SECTION LABEL ===== */
+  .wf-section{ margin-bottom:3.4rem; scroll-margin-top:70px; }
+  .sec-head{ display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:1.1rem; }
+  .sec-eyebrow{ display:flex; align-items:center; gap:11px; }
+  .sec-num{
+    display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px;
+    background:var(--ink); color:#fff; border-radius:50%; font-family:var(--font-mono); font-size:12.5px; flex-shrink:0;
+  }
+  .sec-name{ font-family:var(--font-serif); font-weight:600; font-size:1.3rem; color:var(--ink); }
+  .sec-slug{ font-family:var(--font-mono); font-size:12.5px; color:var(--text-faint); }
+  .badge{
+    font-family:var(--font-mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase;
+    border-radius:4px; padding:3px 9px; font-weight:600;
+  }
+  .badge--ready{ color:var(--green); background:var(--green-soft); border:1px solid rgba(22,163,74,.3); }
+  .sec-rule{ flex:1; height:1px; background:var(--border); min-width:30px; }
+
+  /* ===== SITE MAP TREE ===== */
+  .tree-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-m);
+    box-shadow:var(--shadow-card); padding:30px 28px;
+  }
+  @media (max-width:560px){ .tree-card{ padding:22px 16px; } }
+  .tree-wrap{ padding:4px 0; }
+  .tree-root{ display:flex; justify-content:center; }
+  .tree-node-btn{
+    display:flex; align-items:center; gap:9px; background:var(--ink); color:#fff;
+    border:none; border-radius:var(--radius-s); padding:11px 22px; cursor:pointer;
+    font-family:var(--font-sans); min-width:150px; justify-content:center;
+  }
+  .tree-node-btn .caret{ font-family:var(--font-mono); font-size:12px; color:var(--yellow); transition:transform .15s ease; }
+  .tree-node-btn.collapsed .caret{ transform:rotate(-90deg); }
+  .tree-node-name{ font-family:var(--font-serif); font-weight:600; font-size:15.5px; }
+  .tree-node-slug{ font-family:var(--font-mono); font-size:11.5px; color:rgba(255,255,255,.5); margin-left:5px; }
+  .tree-connector{ display:flex; justify-content:center; color:var(--border); font-size:18px; margin:4px 0; }
+  .tree-children{
+    display:flex; justify-content:center; gap:13px; flex-wrap:wrap; margin-top:6px;
+    transition:max-height .2s ease; overflow:hidden;
+  }
+  .tree-children.collapsed{ max-height:0; margin-top:0; }
+  .tree-leaf{
+    border:1.5px solid var(--border); border-radius:var(--radius-s); padding:10px 17px;
+    background:var(--paper); text-align:center; min-width:128px;
+  }
+  .tree-leaf .nm{ font-family:var(--font-serif); font-weight:600; font-size:14.5px; color:var(--ink); }
+  .tree-leaf .sl{ font-family:var(--font-mono); font-size:11.5px; color:var(--text-faint); margin-top:2px; }
+  .tree-notes{
+    margin-top:22px; font-size:.9rem; color:var(--text-muted); line-height:1.65;
+    border-top:1px solid var(--border-soft); padding-top:18px;
+  }
+  .tree-notes b{ color:var(--ink); }
+
+  /* ===== WF EMBED CARD (page mockup) ===== */
+  .wf-embed{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-m);
+    box-shadow:var(--shadow-card); overflow:hidden;
+  }
+  .embed-banner{
+    background:var(--ink); color:rgba(255,255,255,.72); font-family:var(--font-mono);
+    font-size:11px; letter-spacing:.04em; padding:7px 22px; text-align:center;
+  }
+  .embed-nav{
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+    padding:13px 26px; border-bottom:1px solid var(--border); flex-wrap:wrap;
+  }
+  .embed-logo{ display:flex; align-items:center; gap:9px; }
+  .embed-logo img{ width:32px; height:32px; border-radius:50%; flex-shrink:0; }
+  .embed-logo span{ font-family:var(--font-serif); font-weight:700; font-size:16px; color:var(--ink); }
+  .embed-links{ display:flex; gap:19px; flex-wrap:wrap; }
+  .embed-links a{ font-size:13.5px; font-weight:600; color:var(--text-faint); }
+  .embed-links a.active{ color:var(--ink); border-bottom:3px solid var(--yellow); padding-bottom:2px; }
+  @media (max-width:680px){ .embed-links{ display:none; } }
+  .embed-cta{
+    font-family:var(--font-sans); font-size:13px; font-weight:700; color:var(--yellow);
+    background:var(--ink); border-radius:6px; padding:8px 15px; white-space:nowrap;
+  }
+  .embed-body{ padding:26px; }
+  @media (max-width:560px){ .embed-body{ padding:18px 15px; } }
+
+  /* ===== WF BLOCK ===== */
+  .wf-block{
+    border:1px solid var(--border); border-radius:var(--radius-s); background:var(--paper);
+    padding:22px 22px 20px; margin-bottom:18px;
+  }
+  .wf-block:last-child{ margin-bottom:0; }
+  .block-head{ display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:13px; }
+  .block-title{ font-family:var(--font-serif); font-weight:600; font-size:1.12rem; color:var(--ink); }
+
+  .tag{
+    font-family:var(--font-mono); font-size:10.5px; letter-spacing:.05em; text-transform:uppercase;
+    border-radius:4px; padding:3px 10px; white-space:nowrap; font-weight:600; border:1px solid;
+  }
+  .tag--cms{ color:var(--ink); border-color:var(--ink); background:var(--yellow-soft); }
+  .tag--form{ color:var(--ink); border-color:var(--ink); background:var(--yellow); font-weight:700; }
+  .tag--ext{ color:var(--gray); border-color:var(--gray); background:var(--surface); }
+
+  .ph-head{ font-family:var(--font-serif); font-weight:700; font-size:1.5rem; line-height:1.22; color:var(--text); margin-bottom:9px; max-width:28ch; }
+  .ph-line{ height:10px; border-radius:5px; background:var(--border); margin-bottom:8px; }
+  .ph-line.w90{ width:90%; } .ph-line.w75{ width:75%; } .ph-line.w60{ width:60%; } .ph-line.w45{ width:45%; }
+
+  .seed-copy{ font-size:.97rem; color:var(--text); line-height:1.6; }
+  .seed-copy p{ margin-bottom:8px; }
+  .seed-copy p:last-child{ margin-bottom:0; }
+
+  .pill-btn{
+    display:inline-block; font-size:14.5px; font-weight:700; color:var(--yellow); background:var(--ink);
+    border-radius:7px; padding:9px 19px; margin:6px 8px 0 0;
+  }
+  .pill-btn.ghost{ color:var(--ink); background:transparent; border:1.5px solid var(--ink); }
+  .cta-bar .pill-btn{ color:var(--ink); background:var(--yellow); }
+
+  .annotation{
+    font-size:.89rem; color:var(--text-muted); border-left:3px solid var(--ink);
+    background:var(--surface); padding:10px 15px; border-radius:0 5px 5px 0; margin-top:13px; line-height:1.6;
+  }
+  .annotation b{ color:var(--ink); }
+
+  .img-ph{
+    border:1.5px dashed var(--border); border-radius:var(--radius-s); background:var(--surface);
+    min-height:96px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:6px; padding:18px; text-align:center;
+  }
+  .img-ph .ico{ font-size:22px; }
+  .img-ph .lbl{ font-family:var(--font-mono); font-size:12.5px; color:var(--text-faint); line-height:1.5; max-width:46ch; }
+
+  .form-grid{ display:grid; grid-template-columns:1fr 1fr; gap:11px; }
+  @media (max-width:560px){ .form-grid{ grid-template-columns:1fr; } }
+  .form-field{
+    background:var(--surface); border:1.5px dashed var(--border); border-radius:6px;
+    padding:11px 13px; font-family:var(--font-mono); font-size:13px; color:var(--text-faint);
+  }
+  .form-field.full{ grid-column:1/-1; }
+  .form-field.area{ grid-column:1/-1; min-height:68px; }
+
+  .list-row{
+    display:flex; align-items:center; gap:13px; border:1px solid var(--border); border-radius:6px;
+    padding:12px 15px; background:var(--surface); margin-bottom:9px;
+  }
+  .list-row:last-child{ margin-bottom:0; }
+  .list-badge{
+    font-family:var(--font-mono); font-size:11.5px; color:#fff; background:var(--ink);
+    border-radius:5px; padding:4px 9px; flex-shrink:0;
+  }
+  .list-badge.yellow{ background:var(--yellow); color:var(--ink); }
+  .list-main{ flex:1; }
+  .list-main .t{ font-family:var(--font-serif); font-weight:600; font-size:15.5px; color:var(--ink); }
+  .list-main .d{ font-size:13px; color:var(--text-muted); margin-top:1px; }
+  .list-act{ font-family:var(--font-mono); font-size:12.5px; color:var(--yellow-ink); flex-shrink:0; }
+
+  .check-list-mini{ display:flex; flex-direction:column; gap:9px; }
+  .ck-row{ display:flex; gap:10px; align-items:flex-start; font-size:.94rem; color:var(--text); }
+  .ck-row .ic{ color:var(--green); flex-shrink:0; margin-top:1px; }
+
+  .svc-sub{ border-top:1px solid var(--border-soft); padding-top:16px; margin-top:16px; }
+  .svc-sub:first-child{ border-top:none; padding-top:0; margin-top:0; }
+  .svc-sub h4{ font-family:var(--font-serif); font-weight:600; font-size:1.02rem; color:var(--ink); margin-bottom:5px; }
+  .svc-sub p{ font-size:.93rem; color:var(--text-muted); line-height:1.6; }
+  .svc-sub .anchor-tag{ font-family:var(--font-mono); font-size:11px; color:var(--text-faint); }
+
+  .mock-label{
+    display:inline-block; font-family:var(--font-mono); font-size:10.5px; letter-spacing:.05em;
+    text-transform:uppercase; color:var(--text-faint); border:1px dashed var(--border);
+    border-radius:4px; padding:3px 9px; margin-bottom:16px;
+  }
+  .post-meta{ font-family:var(--font-mono); font-size:12px; letter-spacing:.03em; color:var(--text-faint); margin-bottom:7px; }
+  .post-dek{ font-size:1rem; color:var(--text-muted); font-style:italic; margin:2px 0 4px; }
+  .post-h2{ font-family:var(--font-serif); font-weight:600; font-size:1.18rem; color:var(--ink); margin:22px 0 8px; }
+
+  .cta-bar{
+    background:var(--ink); border-radius:var(--radius-s); padding:20px 24px;
+    display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;
+  }
+  .cta-bar .cta-txt{ font-family:var(--font-serif); font-weight:600; font-size:1.15rem; color:#fff; }
+
+  .embed-footer{
+    display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
+    border-top:1px solid var(--border); padding:18px 26px; background:var(--paper);
+  }
+  .embed-footer .f-logo{ font-family:var(--font-serif); font-weight:700; font-size:14.5px; color:var(--ink); }
+  .embed-footer .f-nav{ display:flex; gap:13px; flex-wrap:wrap; font-size:12.5px; color:var(--text-faint); }
+
+  /* ===== DECISION BOX ===== */
+  .decision{
+    border:1.5px dashed var(--ink); border-radius:var(--radius-s); background:var(--yellow-soft);
+    padding:15px 18px; margin-top:16px;
+  }
+  .decision-label{
+    font-family:var(--font-mono); font-size:10.5px; letter-spacing:.07em; text-transform:uppercase;
+    color:var(--ink); font-weight:700; margin-bottom:10px;
+  }
+  .decision-opt{ font-size:.92rem; color:var(--text); margin-bottom:6px; line-height:1.55; }
+  .decision-opt:last-child{ margin-bottom:0; }
+  .decision-opt b{ font-family:var(--font-serif); color:var(--ink); }
+
+  /* ===== DECISION LIST (confirmed / discussion) ===== */
+  .decision-list{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-m);
+    box-shadow:var(--shadow-card); padding:6px 28px;
+  }
+  @media (max-width:560px){ .decision-list{ padding:4px 16px; } }
+  .dl-item{ display:flex; gap:14px; align-items:flex-start; padding:16px 0; border-bottom:1px solid var(--border-soft); }
+  .dl-item:last-child{ border-bottom:none; }
+  .dl-icon{ font-size:17px; flex-shrink:0; margin-top:1px; width:20px; text-align:center; }
+  .dl-item.confirmed .dl-icon{ color:var(--green); }
+  .dl-item.open .dl-icon{ color:var(--yellow-ink); }
+  .dl-body strong{ font-family:var(--font-serif); font-size:1rem; font-weight:600; color:var(--ink); display:block; margin-bottom:2px; }
+  .dl-body span{ font-size:.92rem; color:var(--text-muted); line-height:1.55; }
+
+  /* ===== RESPONSIVE: SIDEBAR MOBILE ===== */
+  @media (max-width:1023px){
+    .sidebar{
+      transform:translateX(-100%); transition:transform .25s ease;
+      width:290px; z-index:220;
+    }
+    .sidebar.is-open{ transform:translateX(0); }
+  }
+
+  .logo-dot{ width:32px; height:32px; border-radius:50%; background:var(--ink); color:var(--yellow); font-family:var(--font-mono); font-size:11.5px; font-weight:600; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .path-grid{ display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+  .path-grid.three{ grid-template-columns:repeat(3,1fr); }
+  @media (max-width:680px){ .path-grid, .path-grid.three{ grid-template-columns:1fr; } }
+  .path-card{ border:1px solid var(--border); border-radius:var(--radius-s); background:var(--surface); padding:16px; }
+  .pc-tag{ font-family:var(--font-mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--yellow-ink); font-weight:600; }
+  .pc-title{ font-family:var(--font-serif); font-weight:700; font-size:1.15rem; color:var(--ink); margin:3px 0 10px; }
+  .seed-tag{ display:inline-block; font-family:var(--font-mono); font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--text-faint); border:1px dashed var(--border); border-radius:4px; padding:2px 8px; margin-bottom:8px; }
+  .filter-row{ display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+  .chip{ font-family:var(--font-mono); font-size:12px; border:1px solid var(--border); border-radius:20px; padding:4px 13px; background:var(--surface); color:var(--text-muted); }
+  .chip.on{ background:var(--ink); color:var(--yellow); border-color:var(--ink); }
+  .pill-btn.ghost-light{ color:#fff; background:transparent; border:1.5px solid rgba(255,255,255,.5); }
+  .pill-btn.dim{ opacity:.55; border-style:dashed; }
+  .embed-footer .f-nav .legal{ color:var(--yellow-ink); font-weight:600; }
+  .tree-leaf.legal{ border-style:dashed; background:var(--surface); }
+  .tree-leaf.legal .nm{ color:var(--text-muted); }
+  .pros{ margin-top:14px; border:1px solid var(--border); border-radius:var(--radius-s); background:var(--surface); padding:16px 18px; }
+  .pros-label{ font-family:var(--font-mono); font-size:10.5px; letter-spacing:.07em; text-transform:uppercase; color:var(--yellow-ink); font-weight:700; margin-bottom:10px; }
+  .pros .ck-row b{ color:var(--ink); }
+  .tree-sub{ display:flex; justify-content:center; gap:13px; flex-wrap:wrap; margin-top:16px; padding-top:16px; border-top:1px dashed var(--border); }
+</style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <div class="backdrop" id="backdrop"></div>
+
+  <nav class="sidebar" id="sidebar">
+    <div class="sb-top">
+      <div class="sb-eyebrow">For Cate &amp; Nik · Site Wireframes</div>
+      <div class="sb-markrow"><div class="sb-mark">SC</div><div><div class="sb-client">St. Croix Electric</div></div></div>
+      <div class="sb-sub">Website Rebuild · Wireframes</div>
+    </div>
+    <div class="sb-nav">
+      <a href="#cover" class="nav-link">Overview</a>
+      <div class="nav-group-label">Overview</div>
+      <a href="#sitemap" class="nav-link"><span class="nav-num">0</span> Site Map</a>
+      <div class="nav-group-label">Pages</div>
+      <a href="#home" class="nav-link"><span class="nav-num">1</span> Home</a><a href="#residential" class="nav-link"><span class="nav-num">2</span> Residential</a><a href="#commercial" class="nav-link"><span class="nav-num">3</span> Commercial &amp; GC</a><a href="#work" class="nav-link"><span class="nav-num">4</span> Our Work</a><a href="#team" class="nav-link"><span class="nav-num">5</span> Our Team</a><a href="#areas" class="nav-link"><span class="nav-num">6</span> Service Areas</a><a href="#contact" class="nav-link"><span class="nav-num">7</span> Contact</a>
+      <div class="nav-group-label">Editing</div>
+      <a href="#sanity" class="nav-link"><span class="nav-num">✎</span> Your Dashboard</a>
+      <div class="nav-group-label">Decisions</div>
+      <a href="#confirmed" class="nav-link"><span class="nav-num">✓</span> Decided</a>
+      <a href="#discussion" class="nav-link"><span class="nav-num">?</span> To Finalize</a>
+    </div>
+    <div class="sb-meta">
+      <div class="sb-meta-row"><span>Pages drafted</span><b>7 + legal</b></div>
+      <div class="sb-meta-row"><span>Status</span><b>Client Ready</b></div>
+      <div class="sb-meta-row"><span>Contact</span><b>Cate Carlson</b></div>
+    </div>
+    <div class="sb-footer">jordan@latzwebdesign.com<br /><strong>No fluff. Just results.</strong></div>
+  </nav>
+
+  <div class="topbar" id="topbar">
+    <button class="topbar-burger" id="burgerBtn" aria-label="Toggle navigation">☰</button>
+    <span class="topbar-title">St. Croix Electric</span>
+    <span class="topbar-crumb" id="topbarCrumb">Overview</span>
+  </div>
+
+  <div class="main">
+    <div class="docbar"><span>St. Croix Electric</span><span>·</span><b id="docbarCrumb">Overview</b></div>
+    <div class="content">
+
+      <section class="wf-section" id="cover">
+        <div class="cover-panel">
+          <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+          <div class="stamp"><div class="stamp__word">LATZ<br/>WEB DESIGN</div><div class="stamp__caption">Site Wireframes</div></div>
+          <div class="cover-eyebrow">Option B · Full Rebuild</div>
+          <div class="cover-title">St. Croix Electric</div>
+          <div class="cover-tagline">Website Rebuild · Content &amp; Structure Wireframes</div>
+          <div class="cover-rule"><div class="thick"></div><div class="thin"></div></div>
+          <p class="cover-desc">These wireframes map every page of the rebuilt site: what content lives where, what your team can edit in Sanity, and what's still open to confirm. They show the full rebuild (Option B in the proposal). Option A keeps today's pages and layout, with Sanity added behind them.</p>
+          <div class="doc-control">
+            <div class="dc-cell"><div class="dc-label">Status</div><div class="dc-value ok">Client Ready</div></div>
+            <div class="dc-cell"><div class="dc-label">Pages</div><div class="dc-value">7 + legal</div></div>
+            <div class="dc-cell"><div class="dc-label">Contact</div><div class="dc-value">Cate Carlson</div></div>
+            <div class="dc-cell"><div class="dc-label">Approval</div><div class="dc-value warn">Nik · Pending</div></div>
+          </div>
+        </div>
+        <div class="illustrative-note">
+          <span class="emoji">✏️</span>
+          <span><b>Please Note:</b> These layouts are illustrative. They show what content lives on each page and how it behaves, not the final visual design. Colors, type and logo treatment get finalized in the design phase, alongside an optional brand refresh with my graphic designer.</span>
+        </div>
+      </section>
+
+      <section class="wf-section" id="sitemap">
+        <div class="sec-head"><div class="sec-eyebrow"><span class="sec-num">0</span><span class="sec-name">Site Map</span></div><div class="sec-rule"></div></div>
+        <div class="tree-card">
+          <div class="tree-wrap">
+            <div class="tree-root"><button class="tree-node-btn" id="treeToggle" aria-expanded="true"><span class="tree-node-name">Home</span><span class="tree-node-slug">/</span><span class="caret">⌄</span></button></div>
+            <div class="tree-connector">↓</div>
+            <div class="tree-children" id="treeChildren">
+              <div class="tree-leaf"><div class="nm">Residential</div><div class="sl">/residential</div></div>
+              <div class="tree-leaf"><div class="nm">Commercial &amp; GC</div><div class="sl">/commercial</div></div>
+              <div class="tree-leaf"><div class="nm">Our Work</div><div class="sl">/our-work</div></div>
+              <div class="tree-leaf"><div class="nm">Our Team</div><div class="sl">/our-team</div></div>
+              <div class="tree-leaf"><div class="nm">Service Areas</div><div class="sl">/service-areas</div></div>
+              <div class="tree-leaf"><div class="nm">Contact</div><div class="sl">/contact</div></div>
+            </div>
+            <div class="tree-sub">
+              <div class="tree-leaf"><div class="nm">Town Pages</div><div class="sl">/service-areas/[town]</div></div>
+              <div class="tree-leaf legal"><div class="nm">Privacy Policy</div><div class="sl">/legal/privacy-policy</div></div>
+              <div class="tree-leaf legal"><div class="nm">Terms of Service</div><div class="sl">/legal/terms-of-service</div></div>
+            </div>
+          </div>
+          <div class="tree-notes">
+            <b>Structure &amp; migration notes.</b> The site is organized around who's visiting: homeowners and commercial clients each get a page built for them, and the Commercial &amp; GC page doubles as the landing page for commercial Google Ads. <b>stcroixelectricinc.com</b> stays primary and <b>saintcroixelectric.com</b> keeps working, with www redirecting to the bare domain, same as today. Hosting stays on your Vercel team. Any current URL that changes gets a redirect, so old links and Google results still land. The <b>Privacy Policy</b> and <b>Terms of Service</b> keep their exact URLs and wording, so your Zoom SMS verification isn't affected.
+          </div>
+        </div>
+      </section>
+
+      <section class="wf-section" id="home">
+        <div class="sec-head">
+          <div class="sec-eyebrow"><span class="sec-num">1</span><span class="sec-name">Home</span></div>
+          <span class="badge badge--ready">Draft</span>
+          <span class="sec-slug">/</span>
+          <div class="sec-rule"></div>
+        </div>
+        <div class="wf-embed">
+          <div class="embed-banner">Content &amp; structure wireframe · Home · not final visual design</div>
+          <div class="embed-nav">
+            <div class="embed-logo"><span class="logo-dot">SC</span><span>St. Croix Electric</span></div>
+            <div class="embed-links"><a>Residential</a><a>Commercial &amp; GC</a><a>Our Work</a><a>Our Team</a><a>Service Areas</a><a>Contact</a></div>
+            <span class="embed-cta">Call (612) 430-9156</span>
+          </div>
+          <div class="embed-body"><div class="wf-block"><div class="block-head"><span class="block-title">Hero · Two Audiences</span><span class="tag tag--cms">CMS editable</span></div><div class="ph-head">Complete electrical services for homes, businesses and the contractors who build them.</div><div class="ph-line w75"></div><div class="ph-line w60"></div><div style="margin-top:4px;"><span class="pill-btn">Call (612) 430-9156</span><span class="pill-btn ghost">Residential</span><span class="pill-btn ghost">Commercial &amp; GC</span></div><div style="margin-top:14px;"><div class="img-ph"><span class="ico">📷</span><span class="lbl">Real photo of your crew on a job. No stock photos.</span></div></div><div class="annotation">Today's homepage only talks to homeowners. The new one speaks to both sides of the business the moment someone lands: homeowners, and commercial clients and general contractors. Two clear paths right up front, with the phone number always one tap away.</div></div><div class="wf-block"><div class="block-head"><span class="block-title">Trust Strip</span><span class="tag tag--cms">CMS editable</span></div><div class="check-list-mini"><div class="ck-row"><span class="ic">✓</span><span>Family owned, passed down through generations</span></div><div class="ck-row"><span class="ic">✓</span><span>Licensed &amp; insured · license # to confirm</span></div><div class="ck-row"><span class="ic">✓</span><span>Residential, commercial &amp; new construction</span></div><div class="ck-row"><span class="ic">✓</span><span>Google rating · to confirm</span></div></div><div class="annotation">The reasons to trust you, high on the page. Everything here is a field in your dashboard, so it stays accurate as things change.</div></div><div class="wf-block"><div class="block-head"><span class="block-title">Two Paths</span><span class="tag tag--cms">CMS editable</span></div><div class="path-grid"><div class="path-card"><div class="pc-tag">For Homeowners</div><div class="pc-title">Residential</div><div class="ph-line w90"></div><div class="ph-line w60"></div><span class="pill-btn ghost">Residential Services →</span></div><div class="path-card"><div class="pc-tag">For Businesses &amp; GCs</div><div class="pc-title">Commercial &amp; General Contractors</div><div class="ph-line w90"></div><div class="ph-line w60"></div><span class="pill-btn ghost">Commercial &amp; GC →</span></div></div><div class="annotation">Each card pulls its short description and service list from your dashboard, so the homepage and the full pages never disagree.</div></div><div class="wf-block"><div class="block-head"><span class="block-title">Featured Work</span><span class="tag tag--cms">CMS editable</span></div><div class="path-grid three"><div class="img-ph" style="min-height:80px;"><span class="ico">📷</span><span class="lbl">Project photo</span></div><div class="img-ph" style="min-height:80px;"><span class="ico">📷</span><span class="lbl">Project photo</span></div><div class="img-ph" style="min-height:80px;"><span class="ico">📷</span><span class="lbl">Project photo</span></div></div><div class="annotation">Your three newest (or pinned) projects from Our Work. Add a project in the dashboard and it shows up here automatically.</div></div><div class="wf-block"><div class="block-head"><span class="block-title">What Customers Say</span><span class="tag tag--cms">CMS editable</span></div><div class="list-row"><span class="list-badge">★</span><div class="list-main"><div class="t">Danny M</div><div class="d">Scheduling, punctuality and communication</div></div></div><div class="list-row"><span class="list-badge">★</span><div class="list-main"><div class="t">Beth R</div><div class="d">Help prioritizing repairs on an older home</div></div></div><div class="list-row"><span class="list-badge">★</span><div class="list-main"><div class="t">David V</div><div class="d">Fuse panel swap, scheduled fast and done in one day</div></div></div><div class="annotation">Your current testimonials carry over. Add, edit or reorder them yourself. We can pull in your Google rating too.</div></div><div class="cta-bar"><span class="cta-txt">Ready to get started?</span><span><span class="pill-btn">Call (612) 430-9156</span></span></div></div>
+          <div class="embed-footer">
+            <div class="f-logo">St. Croix Electric</div>
+            <div class="f-nav"><span>Residential</span><span>Commercial &amp; GC</span><span>Our Work</span><span>Our Team</span><span>Service Areas</span><span>Contact</span><span class="legal">Privacy Policy</span><span class="legal">Terms of Service</span></div>
+          </div>
+        </div>
+      </section>
+      <section class="wf-section" id="residential">
+        <div class="sec-head">
+          <div class="sec-eyebrow"><span class="sec-num">2</span><span class="sec-name">Residential</span></div>
+          <span class="badge badge--ready">Draft</span>
+          <span class="sec-slug">/residential</span>
+          <div class="sec-rule"></div>
+        </div>
+        <div class="wf-embed">
+          <div class="embed-banner">Content &amp; structure wireframe · Residential · not final visual design</div>
+          <div class="embed-nav">
+            <div class="embed-logo"><span class="logo-dot">SC</span><span>St. Croix Electric</span></div>
+            <div class="embed-links"><a class="active">Residential</a><a>Commercial &amp; GC</a><a>Our Work</a><a>Our Team</a><a>Service Areas</a><a>Contact</a></div>
+            <span class="embed-cta">Call (612) 430-9156</span>
+          </div>
+          <div class="embed-body"><div class="wf-block"><div class="block-head"><span class="block-title">Residential Intro</span><span class="tag tag--cms">CMS editable</span></div><div class="seed-copy"><span class="seed-tag">draft copy</span><p>From a single outlet to a full panel upgrade, St. Croix Electric treats your home like our own: on time, clear about the work, and done right the first time.</p></div><div class="annotation">A short intro for homeowners, leading into the full list.</div></div><div class="wf-block"><div class="block-head"><span class="block-title">Residential Services</span><span class="tag tag--cms">CMS editable</span></div><div class="svc-sub"><span class="anchor-tag">#electrical-upgrades</span><h4>Electrical Upgrades, Wiring &amp; Repairs</h4><p>Panel upgrades, rewiring, troubleshooting and repairs, done to code and explained in plain English.</p></div><div class="svc-sub"><span class="anchor-tag">#lighting</span><h4>Lighting Solutions</h4><p>Indoor and outdoor lighting, fixtures, recessed lighting and controls.</p></div><div class="svc-sub"><span class="anchor-tag">#remodeling</span><h4>Remodeling &amp; New Installations</h4><p>Wiring for remodels, additions and new builds, coordinated with your contractor.</p></div><div class="svc-sub"><span class="anchor-tag">#backup-power</span><h4>Backup Power &amp; Surge Protection</h4><p>Generator hookups and whole-home surge protection.</p></div><div class="svc-sub"><span class="anchor-tag">#smart-home</span><h4>Smart Home Device Installation</h4><p>Smart switches, thermostats, doorbells, cameras and EV-ready circuits.</p></div><div class="annotation">Your five current services, each with its own section and anchor link so the homepage can jump straight to it. Add, edit, reorder or hide a service yourself. The descriptions here are drafts for you to correct.</div></div><div class="wf-block"><div class="block-head"><span class="block-title">What to Expect</span><span class="tag tag--cms">CMS editable</span></div><div class="check-list-mini"><div class="ck-row"><span class="ic">✓</span><span>Fast scheduling and a real person on the phone</span></div><div class="ck-row"><span class="ic">✓</span><span>A clear explanation and quote before work starts</span></div><div class="ck-row"><span class="ic">✓</span><span>On time, clean job site</span></div><div class="ck-row"><span class="ic">✓</span><span>Work done to code and inspected</span></div></div><div class="annotation">Pulled straight from what your customers already say about you in your reviews.</div></div><div class="cta-bar"><span class="cta-txt">Need an electrician at home?</span><span><span class="pill-btn">Call (612) 430-9156</span></span></div></div>
+          <div class="embed-footer">
+            <div class="f-logo">St. Croix Electric</div>
+            <div class="f-nav"><span>Residential</span><span>Commercial &amp; GC</span><span>Our Work</span><span>Our Team</span><span>Service Areas</span><span>Contact</span><span class="legal">Privacy Policy</span><span class="legal">Terms of Service</span></div>
+          </div>
+        </div>
+      </section>
+      <section class="wf-section" id="commercial">
+        <div class="sec-head">
+          <div class="sec-eyebrow"><span class="sec-num">3</span><span class="sec-name">Commercial &amp; GC</span></div>
+          <span class="badge badge--ready">New</span>
+          <span class="sec-slug">/commercial</span>
+          <div class="sec-rule"></div>
+        </div>
+        <div class="wf-embed">
+          <div class="embed-banner">Content &amp; structure wireframe · Commercial &amp; GC · not final visual design</div>
+          <div class="embed-nav">
+            <div class="embed-logo"><span class="logo-dot">SC</span><span>St. Croix Electric</span></div>
+            <div class="embed-links"><a>Residential</a><a class="active">Commercial &amp; GC</a><a>Our Work</a><a>Our Team</a><a>Service Areas</a><a>Contact</a></div>
+            <span class="embed-cta">Call (612) 430-9156</span>
+          </div>
+          <div class="embed-body"><div class="wf-block"><div class="block-head"><span class="block-title">Hero · Built for Google Ads</span><span class="tag tag--cms">CMS editable</span></div><div class="ph-head">Your electrical partner for commercial projects and general contractors.</div><div class="ph-line w75"></div><div style="margin-top:4px;"><span class="pill-btn">Call (612) 430-9156</span><span class="pill-btn ghost">Email the Office</span></div><div style="margin-top:14px;"><div class="img-ph"><span class="ico">📷</span><span class="lbl">Commercial job site photo: your crew, your trucks, a real project</span></div></div><div class="annotation">This is the page your commercial Google Ads point to. The headline matches the ad, there's one clear action (call or email), and it loads fast on a phone. Ads that land on a generic homepage waste clicks. Ads that land on a page built for that visitor turn into calls.</div></div><div class="wf-block"><div class="block-head"><span class="block-title">Commercial Services</span><span class="tag tag--cms">CMS editable</span></div><div class="list-row"><span class="list-badge">Service</span><div class="list-main"><div class="t">Tenant Build-Outs &amp; Remodels</div><div class="d">Office, retail and restaurant spaces</div></div></div><div class="list-row"><span class="list-badge">Service</span><div class="list-main"><div class="t">New Construction</div><div class="d">Commercial and multi-unit projects</div></div></div><div class="list-row"><span class="list-badge">Service</span><div class="list-main"><div class="t">Service Upgrades &amp; Panels</div><div class="d">Capacity for growing businesses</div></div></div><div class="list-row"><span class="list-badge">Service</span><div class="list-main"><div class="t">Lighting &amp; Retrofits</div><div class="d">LED upgrades, exterior and parking lot lighting</div></div></div><div class="list-row"><span class="list-badge">Service</span><div class="list-main"><div class="t">Maintenance &amp; Repair</div><div class="d">Ongoing service for property managers and owners</div></div></div><div class="annotation"><b>Examples only.</b> We'll confirm the real list with you and Nik. Each one is an entry in your dashboard, so you can add services as the commercial side grows.</div></div><div class="wf-block"><div class="block-head"><span class="block-title">For General Contractors</span><span class="tag tag--cms">CMS editable</span></div><div class="check-list-mini"><div class="ck-row"><span class="ic">✓</span><span>Responsive scheduling that works around your timeline</span></div><div class="ck-row"><span class="ic">✓</span><span>Direct communication with your PM or super</span></div><div class="ck-row"><span class="ic">✓</span><span>Clean inspections, the first time</span></div><div class="ck-row"><span class="ic">✓</span><span>Licensed, insured and ready to provide certificates on request</span></div></div><div class="annotation">Speaks directly to the GC relationships Cate mentioned. Contractors want to know you'll show up, communicate and pass inspection. This says it in their language. Copy to confirm.</div></div><div class="wf-block"><div class="block-head"><span class="block-title">Commercial Projects</span><span class="tag tag--cms">CMS editable</span></div><div class="path-grid three"><div class="img-ph" style="min-height:80px;"><span class="ico">📷</span><span class="lbl">Commercial project</span></div><div class="img-ph" style="min-height:80px;"><span class="ico">📷</span><span class="lbl">Commercial project</span></div><div class="img-ph" style="min-height:80px;"><span class="ico">📷</span><span class="lbl">Commercial project</span></div></div><div class="annotation">Only your projects tagged Commercial show here, pulled from Our Work. Proof that you've done this kind of job before.</div></div><div class="wf-block"><div class="block-head"><span class="block-title">Get In Touch</span><span class="tag tag--form">Call + email</span></div><div class="ph-line w60"></div><span class="pill-btn">Call (612) 430-9156</span><span class="pill-btn ghost">office@stcroixelectricinc.com</span><div class="annotation">No forms, per your call. Calls and email clicks are tracked as conversions, so you can see which ads actually produce leads.</div><div class="decision"><div class="decision-label">⚑ A choice to make · Commercial contact path</div><div class="decision-opt"><b>Option 1:</b> Same office phone and email as everything else. Simplest.</div><div class="decision-opt"><b>Option 2:</b> A dedicated email (for example bids@stcroixelectricinc.com) so commercial and GC requests are easy to spot and easy to measure from ads.</div></div></div><div class="cta-bar"><span class="cta-txt">Bidding a project? Let's talk.</span><span><span class="pill-btn">Call (612) 430-9156</span></span></div></div>
+          <div class="embed-footer">
+            <div class="f-logo">St. Croix Electric</div>
+            <div class="f-nav"><span>Residential</span><span>Commercial &amp; GC</span><span>Our Work</span><span>Our Team</span><span>Service Areas</span><span>Contact</span><span class="legal">Privacy Policy</span><span class="legal">Terms of Service</span></div>
+          </div>
+        </div>
+      </section>
+      <section class="wf-section" id="work">
+        <div class="sec-head">
+          <div class="sec-eyebrow"><span class="sec-num">4</span><span class="sec-name">Our Work</span></div>
+          
+          <span class="sec-slug">/our-work</span>
+          <div class="sec-rule"></div>
+        </div>
+        <div class="wf-embed">
+          <div class="embed-banner">Content &amp; structure wireframe · Our Work · not final visual design</div>
+          <div class="embed-nav">
+            <div class="embed-logo"><span class="logo-dot">SC</span><span>St. Croix Electric</span></div>
+            <div class="embed-links"><a>Residential</a><a>Commercial &amp; GC</a><a class="active">Our Work</a><a>Our Team</a><a>Service Areas</a><a>Contact</a></div>
+            <span class="embed-cta">Call (612) 430-9156</span>
+          </div>
+          <div class="embed-body"><div class="wf-block"><div class="block-head"><span class="block-title">Project Gallery</span><span class="tag tag--cms">CMS editable</span></div><div class="filter-row"><span class="chip on">All</span><span class="chip">Residential</span><span class="chip">Commercial</span></div><div class="path-grid three"><div class="img-ph" style="min-height:90px;"><span class="ico">📷</span><span class="lbl">Project</span></div><div class="img-ph" style="min-height:90px;"><span class="ico">📷</span><span class="lbl">Project</span></div><div class="img-ph" style="min-height:90px;"><span class="ico">📷</span><span class="lbl">Project</span></div><div class="img-ph" style="min-height:90px;"><span class="ico">📷</span><span class="lbl">Project</span></div><div class="img-ph" style="min-height:90px;"><span class="ico">📷</span><span class="lbl">Project</span></div><div class="img-ph" style="min-height:90px;"><span class="ico">📷</span><span class="lbl">Project</span></div></div><div class="annotation">Each project is one entry in your dashboard: photos, a title, residential or commercial, the town, and a line or two about the job. Upload from your phone after a job and it's live. Tagging by town also feeds the Service Area pages.</div></div><div class="cta-bar"><span class="cta-txt">Like what you see?</span><span><span class="pill-btn">Call (612) 430-9156</span></span></div></div>
+          <div class="embed-footer">
+            <div class="f-logo">St. Croix Electric</div>
+            <div class="f-nav"><span>Residential</span><span>Commercial &amp; GC</span><span>Our Work</span><span>Our Team</span><span>Service Areas</span><span>Contact</span><span class="legal">Privacy Policy</span><span class="legal">Terms of Service</span></div>
+          </div>
+        </div>
+      </section>
+      <section class="wf-section" id="team">
+        <div class="sec-head">
+          <div class="sec-eyebrow"><span class="sec-num">5</span><span class="sec-name">Our Team</span></div>
+          
+          <span class="sec-slug">/our-team</span>
+          <div class="sec-rule"></div>
+        </div>
+        <div class="wf-embed">
+          <div class="embed-banner">Content &amp; structure wireframe · Our Team · not final visual design</div>
+          <div class="embed-nav">
+            <div class="embed-logo"><span class="logo-dot">SC</span><span>St. Croix Electric</span></div>
+            <div class="embed-links"><a>Residential</a><a>Commercial &amp; GC</a><a>Our Work</a><a class="active">Our Team</a><a>Service Areas</a><a>Contact</a></div>
+            <span class="embed-cta">Call (612) 430-9156</span>
+          </div>
+          <div class="embed-body"><div class="wf-block"><div class="block-head"><span class="block-title">Our Story</span><span class="tag tag--cms">CMS editable</span></div><div class="seed-copy"><span class="seed-tag">current copy · tightened</span><p>St. Croix Electric is a family-owned business with a legacy of excellence passed down through generations. We bring that same personal touch to every home and every job site.</p></div><div class="annotation">Your story, expanded a little from what's on the site today.</div></div><div class="wf-block"><div class="block-head"><span class="block-title">Meet the Team</span><span class="tag tag--cms">CMS editable</span></div><div class="path-grid"><div class="path-card"><div class="img-ph" style="min-height:80px;"><span class="ico">📷</span><span class="lbl">Headshot</span></div><div class="list-main" style="margin-top:8px;"><div class="t">Nik Lewandowski</div><div class="d">Owner</div></div></div><div class="path-card"><div class="img-ph" style="min-height:80px;"><span class="ico">📷</span><span class="lbl">Headshot</span></div><div class="list-main" style="margin-top:8px;"><div class="t">Cate Carlson</div><div class="d">Office Administrator</div></div></div><div class="path-card"><div class="img-ph" style="min-height:80px;"><span class="ico">📷</span><span class="lbl">Headshot</span></div><div class="list-main" style="margin-top:8px;"><div class="t">Dom</div><div class="d">Title · coming from Cate</div></div></div><div class="path-card"><div class="img-ph" style="min-height:80px;"><span class="ico">📷</span><span class="lbl">Headshot</span></div><div class="list-main" style="margin-top:8px;"><div class="t">Spencer</div><div class="d">Title · coming from Cate</div></div></div></div><div class="annotation"><b>Loaded for you at launch</b>, with photos, titles and bios for the whole current team, including Cate, Dom and Spencer. Caspar and Tamara come off. After launch, adding a new hire, updating a bio, reordering or hiding someone takes a couple of minutes in the dashboard.</div></div><div class="cta-bar"><span class="cta-txt">Want to work with a team like this?</span><span><span class="pill-btn">Call (612) 430-9156</span></span></div></div>
+          <div class="embed-footer">
+            <div class="f-logo">St. Croix Electric</div>
+            <div class="f-nav"><span>Residential</span><span>Commercial &amp; GC</span><span>Our Work</span><span>Our Team</span><span>Service Areas</span><span>Contact</span><span class="legal">Privacy Policy</span><span class="legal">Terms of Service</span></div>
+          </div>
+        </div>
+      </section>
+      <section class="wf-section" id="areas">
+        <div class="sec-head">
+          <div class="sec-eyebrow"><span class="sec-num">6</span><span class="sec-name">Service Areas</span></div>
+          <span class="badge badge--ready">New</span>
+          <span class="sec-slug">/service-areas</span>
+          <div class="sec-rule"></div>
+        </div>
+        <div class="wf-embed">
+          <div class="embed-banner">Content &amp; structure wireframe · Service Areas · not final visual design</div>
+          <div class="embed-nav">
+            <div class="embed-logo"><span class="logo-dot">SC</span><span>St. Croix Electric</span></div>
+            <div class="embed-links"><a>Residential</a><a>Commercial &amp; GC</a><a>Our Work</a><a>Our Team</a><a class="active">Service Areas</a><a>Contact</a></div>
+            <span class="embed-cta">Call (612) 430-9156</span>
+          </div>
+          <div class="embed-body"><div class="wf-block"><div class="block-head"><span class="block-title">Service Area Overview</span><span class="tag tag--cms">CMS editable</span></div><div class="ph-line w75"></div><div class="img-ph"><span class="ico">🗺️</span><span class="lbl">Map of the area you serve</span></div><div style="margin-top:12px;"><div class="list-row"><span class="list-badge">Town</span><div class="list-main"><div class="t">Town name, MN</div><div class="d">Residential &amp; commercial</div></div><span class="list-act">View →</span></div><div class="list-row"><span class="list-badge">Town</span><div class="list-main"><div class="t">Town name, MN</div><div class="d">Residential &amp; commercial</div></div><span class="list-act">View →</span></div><div class="list-row"><span class="list-badge">Town</span><div class="list-main"><div class="t">Town name, MN</div><div class="d">Residential</div></div><span class="list-act">View →</span></div></div><div class="annotation">Every town you serve, listed and linked. Add or remove towns yourself. We'll build the starting list with you.</div></div><div class="wf-block"><div class="block-head"><span class="block-title">Town Page Template</span><span class="tag tag--cms">CMS editable</span></div><div class="mock-label">Template · one page per town</div><div class="ph-head" style="font-size:1.6rem;">Electrician in [Town], MN</div><div class="ph-line w90"></div><div class="ph-line w75"></div><div class="list-row"><span class="list-badge">✓</span><div class="list-main"><div class="t">Services offered in [Town]</div></div></div><div class="list-row"><span class="list-badge">✓</span><div class="list-main"><div class="t">Recent projects in [Town]</div><div class="d">Pulled from Our Work by town tag</div></div></div><div class="list-row"><span class="list-badge">✓</span><div class="list-main"><div class="t">Call or email</div></div></div><div class="annotation">When someone searches "electrician in [town]," a page about that exact town beats a generic list. Each page gets its own local intro, so they aren't copies of each other, and recent projects from that town fill in automatically.</div><div class="pros"><div class="pros-label">Why a page per town</div><div class="check-list-mini"><div class="ck-row"><span class="ic">✓</span><span><b>Shows up for local searches.</b> Each page targets "electrician in [town]" with its own title and description, so Google has a page to rank for that town.</span></div><div class="ck-row"><span class="ic">✓</span><span><b>Lands people in the right place.</b> A searcher in that town lands on a page about their town, not your homepage, and the call button is right there.</span></div><div class="ck-row"><span class="ic">✓</span><span><b>Doubles as an ad landing page.</b> If you run Google Ads by town, each ad can point to its matching page.</span></div><div class="ck-row"><span class="ic">✓</span><span><b>Local proof, automatically.</b> Projects tagged with that town show up on its page, so new work keeps every page fresh.</span></div><div class="ck-row"><span class="ic">✓</span><span><b>Grows with you.</b> 3 town pages are written and optimized at launch. Start working a new town? Add it in the dashboard yourself, or have me write and optimize it for $150.</span></div></div></div><div class="decision"><div class="decision-label">⚑ A choice to make · Service area pages</div><div class="decision-opt"><b>One page:</b> All towns listed on one Service Areas page.</div><div class="decision-opt"><b>Page per town:</b> A dedicated page for each town, as shown here. Better for local search. 3 included with the rebuild, written and optimized by me. More anytime.</div></div></div></div>
+          <div class="embed-footer">
+            <div class="f-logo">St. Croix Electric</div>
+            <div class="f-nav"><span>Residential</span><span>Commercial &amp; GC</span><span>Our Work</span><span>Our Team</span><span>Service Areas</span><span>Contact</span><span class="legal">Privacy Policy</span><span class="legal">Terms of Service</span></div>
+          </div>
+        </div>
+      </section>
+      <section class="wf-section" id="contact">
+        <div class="sec-head">
+          <div class="sec-eyebrow"><span class="sec-num">7</span><span class="sec-name">Contact</span></div>
+          
+          <span class="sec-slug">/contact</span>
+          <div class="sec-rule"></div>
+        </div>
+        <div class="wf-embed">
+          <div class="embed-banner">Content &amp; structure wireframe · Contact · not final visual design</div>
+          <div class="embed-nav">
+            <div class="embed-logo"><span class="logo-dot">SC</span><span>St. Croix Electric</span></div>
+            <div class="embed-links"><a>Residential</a><a>Commercial &amp; GC</a><a>Our Work</a><a>Our Team</a><a>Service Areas</a><a class="active">Contact</a></div>
+            <span class="embed-cta">Call (612) 430-9156</span>
+          </div>
+          <div class="embed-body"><div class="wf-block"><div class="block-head"><span class="block-title">Contact Details</span><span class="tag tag--cms">CMS editable</span></div><div class="list-row"><span class="list-badge">📞</span><div class="list-main"><div class="t">(612) 430-9156</div><div class="d">Call (Text option added once Zoom SMS is approved)</div></div></div><div class="list-row"><span class="list-badge">✉️</span><div class="list-main"><div class="t">office@stcroixelectricinc.com</div></div></div><div class="list-row"><span class="list-badge">🕐</span><div class="list-main"><div class="t">Hours · to confirm</div></div></div><div class="list-row"><span class="list-badge">📍</span><div class="list-main"><div class="t">Service area · Minnesota</div><div class="d">Address shown only if you want it public</div></div></div><div class="annotation">Phone, email, hours and social links live in one place in your dashboard. Change your number once and it updates in the header, footer, every button and every page.</div></div><div class="wf-block"><div class="block-head"><span class="block-title">Ways to Reach Us</span><span class="tag tag--form">Call · email · text</span></div><span class="pill-btn">Call (612) 430-9156</span><span class="pill-btn ghost">Email the Office</span><span class="pill-btn ghost dim">Text Us (after Zoom SMS approval)</span><div class="annotation">Tap-to-call and tap-to-email, the same as today. Once Zoom approves your SMS, we add a Text Us button. The visitor starts the text from their own phone, so the site never collects a phone number. No forms, per your call.</div></div><div class="wf-block"><div class="block-head"><span class="block-title">Legal Pages</span><span class="tag tag--ext">Locked</span></div><div class="list-row"><span class="list-badge">§</span><div class="list-main"><div class="t">Privacy Policy</div><div class="d">/legal/privacy-policy · same URL, same Zoom wording</div></div></div><div class="list-row"><span class="list-badge">§</span><div class="list-main"><div class="t">Terms of Service</div><div class="d">/legal/terms-of-service · same URL, same Zoom wording</div></div></div><div class="annotation">Carried over word for word at the exact URLs Zoom verified. These stay out of the dashboard on purpose, so an edit can never break your SMS compliance.</div></div></div>
+          <div class="embed-footer">
+            <div class="f-logo">St. Croix Electric</div>
+            <div class="f-nav"><span>Residential</span><span>Commercial &amp; GC</span><span>Our Work</span><span>Our Team</span><span>Service Areas</span><span>Contact</span><span class="legal">Privacy Policy</span><span class="legal">Terms of Service</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wf-section" id="sanity">
+        <div class="sec-head"><div class="sec-eyebrow"><span class="sec-num">✎</span><span class="sec-name">Your Dashboard · What Your Team Can Edit</span></div><div class="sec-rule"></div></div>
+        <div class="tree-card"><div class="list-row"><span class="list-badge">Edit</span><div class="list-main"><div class="t">Team</div><div class="d">Name, title, photo, bio, order, show or hide</div></div></div><div class="list-row"><span class="list-badge">Edit</span><div class="list-main"><div class="t">Services</div><div class="d">Residential and commercial services, descriptions, order</div></div></div><div class="list-row"><span class="list-badge">Edit</span><div class="list-main"><div class="t">Projects</div><div class="d">Photos, title, residential or commercial, town, description</div></div></div><div class="list-row"><span class="list-badge">Edit</span><div class="list-main"><div class="t">Service Areas</div><div class="d">Towns, local intros for each town page</div></div></div><div class="list-row"><span class="list-badge">Edit</span><div class="list-main"><div class="t">Testimonials</div><div class="d">Quotes, names, order</div></div></div><div class="list-row"><span class="list-badge">Edit</span><div class="list-main"><div class="t">Site Settings</div><div class="d">Phone, email, hours, social links</div></div></div><div class="list-row"><span class="list-badge">Edit</span><div class="list-main"><div class="t">Page Text</div><div class="d">Headlines, intros and images in each page's sections</div></div></div><div style="margin-top:14px;"><div class="list-row"><span class="list-badge yellow">Locked</span><div class="list-main"><div class="t">Privacy Policy &amp; Terms of Service</div><div class="d">Kept in code to protect Zoom SMS verification</div></div></div><div class="list-row"><span class="list-badge yellow">Locked</span><div class="list-main"><div class="t">Layout &amp; design</div><div class="d">So a content change can't break the look</div></div></div></div><div class="tree-notes"><b>How it works.</b> Your team logs in at stcroixelectricinc.com/studio, makes a change, and hits Publish. The site updates in about a minute. You edit text and images in set sections on each page. It isn't a drag-and-drop page builder, which is what keeps the design from breaking. Sanity's Free plan covers up to 20 team member accounts with unlimited edits, so everyone in the office can have their own login. The account is in St. Croix Electric's name.</div></div>
+      </section>
+
+      <section class="wf-section" id="confirmed">
+        <div class="sec-head"><div class="sec-eyebrow"><span class="sec-num">✓</span><span class="sec-name">What We've Decided</span></div><div class="sec-rule"></div></div>
+        <div class="decision-list"><div class="dl-item confirmed"><span class="dl-icon">✅</span><div class="dl-body"><strong>Sanity CMS, in your name</strong><span>Your team updates the team, photos, services, service areas, contact info and page text. No code, no waiting on me.</span></div></div><div class="dl-item confirmed"><span class="dl-icon">✅</span><div class="dl-body"><strong>Commercial up front, residential kept</strong><span>Commercial and GC work gets its own page, without losing the homeowner side.</span></div></div><div class="dl-item confirmed"><span class="dl-icon">✅</span><div class="dl-body"><strong>Built for Google Ads</strong><span>The Commercial &amp; GC page is built to be the landing page for commercial ads, with call and email clicks tracked.</span></div></div><div class="dl-item confirmed"><span class="dl-icon">✅</span><div class="dl-body"><strong>No forms</strong><span>Customers call or email. A Text Us button comes once Zoom SMS is approved.</span></div></div><div class="dl-item confirmed"><span class="dl-icon">✅</span><div class="dl-body"><strong>Legal pages untouched</strong><span>Same URLs, same Zoom wording, locked out of the dashboard.</span></div></div><div class="dl-item confirmed"><span class="dl-icon">✅</span><div class="dl-body"><strong>Team update</strong><span>Cate, Dom and Spencer added. Caspar and Tamara removed. No other changes.</span></div></div><div class="dl-item confirmed"><span class="dl-icon">✅</span><div class="dl-body"><strong>Both domains stay</strong><span>stcroixelectricinc.com is primary and saintcroixelectric.com keeps working. Old links redirect.</span></div></div><div class="dl-item confirmed"><span class="dl-icon">✅</span><div class="dl-body"><strong>You own everything</strong><span>Site, code, Sanity, hosting and domains are all in St. Croix's name. No monthly fees to me.</span></div></div><div class="dl-item confirmed"><span class="dl-icon">✅</span><div class="dl-body"><strong>Starts after the new year</strong><span>Build kicks off in January.</span></div></div></div>
+      </section>
+
+      <section class="wf-section" id="discussion">
+        <div class="sec-head"><div class="sec-eyebrow"><span class="sec-num">?</span><span class="sec-name">What We'll Finalize Together</span></div><div class="sec-rule"></div></div>
+        <div class="decision-list"><div class="dl-item open"><span class="dl-icon">○</span><div class="dl-body"><strong>Option A or B</strong><span>Review the proposal with Nik and pick a direction.</span></div></div><div class="dl-item open"><span class="dl-icon">○</span><div class="dl-body"><strong>Brand direction</strong><span>Keep and clean up the current logo, or explore a refresh with my graphic designer.</span></div></div><div class="dl-item open"><span class="dl-icon">○</span><div class="dl-body"><strong>Commercial service list</strong><span>Confirm the real list of commercial services and the kinds of projects you want more of.</span></div></div><div class="dl-item open"><span class="dl-icon">○</span><div class="dl-body"><strong>Commercial contact path</strong><span>Same office email, or a dedicated one for bids (see Commercial &amp; GC).</span></div></div><div class="dl-item open"><span class="dl-icon">○</span><div class="dl-body"><strong>Towns you serve</strong><span>Your top 3 towns for launch (the ones you want more work in), plus the full list for the Service Areas page.</span></div></div><div class="dl-item open"><span class="dl-icon">○</span><div class="dl-body"><strong>Content questionnaire</strong><span>A short questionnaire about your services, commercial work and towns. Answer in sentences, bullets or a few words. I write the copy from it, and you can change any of it in Sanity later.</span></div></div><div class="dl-item open"><span class="dl-icon">○</span><div class="dl-body"><strong>Photos</strong><span>Team headshots (Cate is gathering Dom, Spencer and her own) plus project photos, residential and commercial.</span></div></div><div class="dl-item open"><span class="dl-icon">○</span><div class="dl-body"><strong>Credentials</strong><span>License number, insurance, and anything else worth showing (certifications, associations).</span></div></div><div class="dl-item open"><span class="dl-icon">○</span><div class="dl-body"><strong>Hours &amp; reviews</strong><span>Office hours, and whether to show your Google rating.</span></div></div><div class="dl-item open"><span class="dl-icon">○</span><div class="dl-body"><strong>Who gets a login</strong><span>Who on your team should have Sanity access.</span></div></div><div class="dl-item open"><span class="dl-icon">○</span><div class="dl-body"><strong>Facebook link</strong><span>Your Facebook page may still point to an old domain. Worth fixing before launch.</span></div></div></div>
+      </section>
+
+    </div>
+  </div>
+
+  <button class="backtotop" id="backtotop" aria-label="Back to top">↑</button>
+
+  <script>
+    const sections = document.querySelectorAll('.wf-section[id]');
+    const navLinks = document.querySelectorAll('.sidebar .nav-link');
+    const topbarCrumb = document.getElementById('topbarCrumb');
+    const docbarCrumb = document.getElementById('docbarCrumb');
+    const crumbNames = {"cover": "Overview", "sitemap": "Site Map", "sanity": "Your Dashboard", "confirmed": "Decided", "discussion": "To Finalize", "home": "Home", "residential": "Residential", "commercial": "Commercial & GC", "work": "Our Work", "team": "Our Team", "areas": "Service Areas", "contact": "Contact"};
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          navLinks.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id));
+          const name = crumbNames[entry.target.id] || '';
+          if (topbarCrumb) topbarCrumb.textContent = name;
+          if (docbarCrumb) docbarCrumb.textContent = name;
+        }
+      });
+    }, { rootMargin:'-15% 0px -70% 0px' });
+    sections.forEach((s) => observer.observe(s));
+
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('backdrop');
+    const burgerBtn = document.getElementById('burgerBtn');
+    let menuOpen = false;
+    function openMenu(){ menuOpen = true; sidebar.classList.add('is-open'); backdrop.classList.add('is-visible'); }
+    function closeMenu(cb){ menuOpen = false; sidebar.classList.remove('is-open'); backdrop.classList.remove('is-visible'); if (cb) setTimeout(cb, 250); }
+    if (burgerBtn) burgerBtn.addEventListener('click', () => { menuOpen ? closeMenu() : openMenu(); });
+    backdrop.addEventListener('click', () => closeMenu());
+    navLinks.forEach((link) => {
+      link.addEventListener('click', (e) => {
+        if (window.innerWidth <= 1023 && menuOpen) {
+          e.preventDefault();
+          const target = link.getAttribute('href');
+          closeMenu(() => { const el = document.querySelector(target); if (el) el.scrollIntoView({ behavior:'smooth' }); });
+        }
+      });
+    });
+
+    const treeToggle = document.getElementById('treeToggle');
+    const treeChildren = document.getElementById('treeChildren');
+    if (treeToggle) treeToggle.addEventListener('click', () => {
+      const collapsed = treeChildren.classList.toggle('collapsed');
+      treeToggle.classList.toggle('collapsed', collapsed);
+      treeToggle.setAttribute('aria-expanded', String(!collapsed));
+    });
+
+    const progress = document.getElementById('progress');
+    function updateProgress(){ const h = document.documentElement; const max = h.scrollHeight - h.clientHeight; progress.style.width = max > 0 ? ((h.scrollTop / max) * 100) + '%' : '0%'; }
+    document.addEventListener('scroll', updateProgress, { passive:true });
+    updateProgress();
+
+    const backtotop = document.getElementById('backtotop');
+    document.addEventListener('scroll', () => backtotop.classList.toggle('visible', window.scrollY > 600), { passive:true });
+    backtotop.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+  </script>
+</body>
+</html>
