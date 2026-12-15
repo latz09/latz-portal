@@ -1,4 +1,5 @@
-import { DM_Sans, DM_Mono, Fraunces } from 'next/font/google'
+import { DM_Sans, DM_Mono } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 import { auth } from '@/auth'
 import GlobalSearch from './components/utils/GlobalSearch'
@@ -15,11 +16,16 @@ const dmMono = DM_Mono({
   weight: ['400', '500'],
 })
 
-const fraunces = Fraunces({
+// Self-hosted: next/font/google fails to fetch Fraunces on Vercel builds
+const fraunces = localFont({
   variable: '--font-fraunces',
-  subsets: ['latin'],
-  weight: ['500', '600'],
-  style: ['normal', 'italic'],
+  display: 'swap',
+  src: [
+    { path: './fonts/fraunces-latin-500-normal.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/fraunces-latin-500-italic.woff2', weight: '500', style: 'italic' },
+    { path: './fonts/fraunces-latin-600-normal.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/fraunces-latin-600-italic.woff2', weight: '600', style: 'italic' },
+  ],
 })
 
 export const metadata = {
