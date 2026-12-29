@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>MTSCW color round 2 design brief</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f7f8,#121417);--card:light-dark(#fff,#1b1e22);--ink:light-dark(#15181c,#eceef0);--soft:light-dark(#555c66,#a7adb5);--line:light-dark(#e3e6e9,#2c3036);--tint:light-dark(#eef1f3,#23272c);
+--acc:light-dark(#336BA6,#7fb2e5);--accbg:light-dark(#e8f1fa,#17283a);
+--nb:#5A95CD;--ng:#CBE165;--ny:#FDC800;--no:#FE9C01;
+--must:light-dark(#b42318,#ff8a7a);--mustbg:light-dark(#fdecea,#3a1d1a);
+--should:light-dark(#8a5a00,#f5c05a);--shouldbg:light-dark(#fff4dc,#3a2e14);
+--nice:light-dark(#3f6212,#b5dc84);--nicebg:light-dark(#eef7e1,#26321a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.1;margin:0}
+p{margin:0 0 10px}ul,ol{margin:0;padding-left:20px}li{margin:3px 0}
+a{color:var(--acc)}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.side{position:fixed;inset:0 auto 0 0;width:240px;background:#0b0c0d;color:#fff;padding:28px 0;display:flex;flex-direction:column;z-index:20}
+.side .who{padding:0 24px 20px;border-bottom:1px solid rgba(255,255,255,.08)}
+.side .lwd{font-size:12px;color:#7fb2e5;font-weight:600;margin-bottom:8px}
+.side .cl{font-family:'Fraunces',serif;font-size:21px;font-weight:600;line-height:1.2}
+.side .dt{font-size:13px;color:rgba(255,255,255,.5);margin-top:4px}
+.side nav{padding:14px 10px;display:flex;flex-direction:column;gap:2px}
+.side nav a{color:rgba(255,255,255,.65);text-decoration:none;font-size:14px;padding:9px 14px;border-radius:7px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.side nav a:hover{background:rgba(255,255,255,.06);color:#fff}
+.side nav a b{font-weight:500}
+.side nav .tag{font-size:11px;padding:1px 7px;border-radius:20px;font-weight:600;flex:none}
+.side .ft{margin-top:auto;padding:16px 24px 0;border-top:1px solid rgba(255,255,255,.08);font-size:12px;color:rgba(255,255,255,.4);line-height:1.8}
+.main{margin-left:240px}
+.mnav{display:none}
+@media(max-width:900px){.side{display:none}.main{margin-left:0}
+.mnav{display:flex;gap:6px;overflow-x:auto;position:sticky;top:0;z-index:20;background:#0b0c0d;padding:10px 16px}
+.mnav a{flex:none;color:#fff;text-decoration:none;font-size:14px;padding:8px 14px;border-radius:20px;background:rgba(255,255,255,.08);min-height:40px;display:flex;align-items:center}}
+.t-must{background:var(--mustbg);color:var(--must)}.t-should{background:var(--shouldbg);color:var(--should)}.t-nice{background:var(--nicebg);color:var(--nice)}
+.side .t-must{background:#3a1d1a;color:#ff8a7a}.side .t-should{background:#3a2e14;color:#f5c05a}.side .t-nice{background:#26321a;color:#b5dc84}
+
+.hero{background:var(--card);border-bottom:1px solid var(--line);padding:48px 56px 40px}
+.hero .over{color:var(--acc);font-weight:600;font-size:14px;margin-bottom:12px}
+.hero h1{font-size:clamp(32px,4.5vw,46px);margin-bottom:10px}
+.hero .sub{color:var(--soft);font-size:17px;max-width:64ch}
+.meta{display:flex;flex-wrap:wrap;margin-top:26px;border:1px solid var(--line);border-radius:10px;overflow:hidden;width:fit-content;max-width:100%}
+.meta div{padding:12px 20px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.meta div:last-child{border-right:0}
+.meta span{font-size:12px;color:var(--soft)}.meta strong{font-size:15px;font-weight:600}
+.wrap{padding:40px 56px 100px;max-width:1100px}
+@media(max-width:700px){.hero{padding:32px 18px 28px}.wrap{padding:28px 16px 80px}.meta{width:100%}.meta div{flex:1 1 45%;border-bottom:1px solid var(--line)}}
+
+section{margin-bottom:56px}
+.sh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.sh h2{font-size:clamp(24px,3vw,30px)}
+.tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px}
+.lede{color:var(--soft);font-size:16.5px;max-width:68ch;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:14px}
+.card h3{font-size:18px;margin-bottom:12px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.need{background:var(--accbg);border-radius:12px;padding:18px 22px;margin-bottom:14px}
+.need h3{font-size:17px;margin-bottom:8px;color:var(--ink)}
+.skip{background:var(--tint);border-radius:12px;padding:16px 22px;font-size:15px;color:var(--soft)}
+.skip strong{color:var(--ink)}
+.quote{border-left:3px solid var(--acc);padding:4px 0 4px 16px;color:var(--ink);font-size:15.5px;margin:0 0 12px}
+.small{font-size:14px;color:var(--soft)}
+
+.prio{display:flex;flex-direction:column;gap:8px}
+.prio a{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;text-decoration:none;color:var(--ink)}
+.prio a:hover{border-color:var(--acc)}
+.prio .n{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--tint)}
+.prio .ti{font-weight:600;font-size:16px}.prio .de{font-size:14px;color:var(--soft)}
+.prio .sz{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:13px;color:var(--soft);text-align:right}
+@media(max-width:560px){.prio a{grid-template-columns:30px minmax(0,1fr)}.prio .n{width:30px;height:30px}.prio .sz{grid-column:2;flex-direction:row;align-items:center;gap:8px}}
+
+.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+@media(max-width:620px){.sw{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sw div{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.sw i{display:block;height:84px}
+.sw p{margin:0;padding:10px 12px;font-size:14px;line-height:1.4}
+.sw strong{display:block;font-size:15px}
+.sw span{color:var(--soft);font-size:13px}
+.client-img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;display:block}
+
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:600}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)}
+.ok{color:var(--nice);font-weight:600}.no{color:var(--must);font-weight:600}
+.tw{overflow-x:auto}
+
+.wf{background:var(--tint);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.wf .b{border:2px dashed light-dark(#b9c0c8,#4a5058);border-radius:8px;padding:10px 14px;font-size:14px;background:var(--card)}
+.wf .b strong{display:block;font-size:14.5px}
+.wf .b span{color:var(--soft);font-size:13px}
+.wf .hot{border:2px solid var(--acc);background:var(--accbg)}
+.wf .muted{opacity:.6}
+.wfcap{font-size:13px;color:var(--soft);margin-top:8px}
+
+.icons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:620px){.icons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.icons div{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:14px}
+.icons strong{display:block;font-size:14.5px}
+.icons span{color:var(--soft);font-size:13px}
+</style>
+</head>
+<body>
+
+<aside class="side">
+  <div class="who">
+    <div class="lwd">Latz Web Design</div>
+    <div class="cl">Music Therapy Services of Central Wisconsin</div>
+    <div class="dt">Design brief: color round 2</div>
+  </div>
+  <nav>
+    <a href="#start"><b>Start here</b></a>
+    <a href="#palette"><b>New color palette</b><span class="tag t-must">Top</span></a>
+    <a href="#logo"><b>Logo in the new blue</b><span class="tag t-must">Top</span></a>
+    <a href="#notes"><b>Remove notes</b><span class="tag t-should">Next</span></a>
+    <a href="#icons"><b>Representational icons</b><span class="tag t-should">Next</span></a>
+    <a href="#print"><b>Print + social</b><span class="tag t-nice">Later</span></a>
+    <a href="#handback"><b>To settle when we meet</b></a>
+  </nav>
+  <div class="ft">jordan@latzwebdesign.com<br>No fluff. Just results.</div>
+</aside>
+<nav class="mnav">
+  <a href="#start">Start here</a><a href="#palette">Palette</a><a href="#logo">Logo</a><a href="#notes">Notes</a><a href="#icons">Icons</a><a href="#print">Print</a><a href="#handback">When we meet</a>
+</nav>
+
+<div class="main">
+
+<header class="hero">
+  <div class="over">Design brief for Alyssa</div>
+  <h1>MTSCW: new palette, no notes, new icons</h1>
+  <p class="sub">Richelle and Elizabeth reviewed the reskinned site and want one more pass on color before launch. They sent a new palette that matches their waiting area, and they want it used across their whole digital presence. They also want the music notes around photos removed and real icons in place of the music-note icons. Structure, layout and type stay the same. This is a color and graphics pass on top of your Dec 6 Figma.</p>
+  <div class="meta">
+    <div><span>Preview site</span><strong><a href="https://mtscw.latzwebdesign.com">mtscw.latzwebdesign.com</a></strong></div>
+    <div><span>Pieces</span><strong>4, plus print later</strong></div>
+    <div><span>Top priority</span><strong>New palette</strong></div>
+    <div><span>First step</span><strong>Your feedback</strong></div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section id="start">
+  <div class="sh"><h2>Start here</h2></div>
+  <p class="lede">Before anything changes, I want your feedback on what they're asking for and whether it will work. Once you're happy with it, you update the Figma file and I'll pull everything from there. The palette is the piece everything else hangs on, so it comes first.</p>
+  <div class="prio" id="prio"></div>
+</section>
+
+<section id="palette">
+  <div class="sh"><h2>1. New color palette</h2><span class="tag t-must">Top priority</span></div>
+  <p class="lede">Four colors from the client. The blue replaces the main blue. The green, yellow and orange replace the secondary colors. Their palette image is below (the original PDF is attached to my email), with their notes.</p>
+
+  <div class="two">
+    <div class="card">
+      <h3>What the client sent</h3>
+      <img class="client-img" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAGKArwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD6pooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKDRmgAoozRmgAooozQAUUm6jdmgBaKKM0AFFGaKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiqetTSW+jX80TFJI7eR1YdQQpINAFyivksfFLxrj/kY778x/hXrvwG8Ua14li1o6xqM96YGhEfmkfJkPnH5CgD1c0UGigAqtf6jaaZbtcXlxHBEvVnOBVHxL4jtPDOnNeXJyx+WOIfekb0/+vXh2v8AiPUPEl2bi+lJGfkiU/JGPYf1rswmDlXd9kceKxcaOm7O91v4vxo7xaRaebjgTzEhT7hRzj8q5C8+IHiW9J3anJED2hUIP0rnqK9yngaNNaK/qePUxdWe7LsmuarMcyaneufedv8AGpbbxLrVocwatep7ecxH5Gs2it/Yw2sjH2k+52Wl/FTXrFgLoxX0fcSDa35j/Cu+8OfETSNeKws/2O6PHkzH7x/2T0P868P70AkEEcEc1x1supTV0rM6aWOqweruj6aBzSivNfhr45luZF0XU5S8hH+jytyWx1Un19K9KFeDWoypS5JHuUa0aseaIUUV4B8YfHXiXQvHNzY6ZrN1a2ywRMIoyMAleT0rI1Pf6K+YvCPxI8XX3ivRrS51+8lgnvoI5EYjDKXAIPHpX07QAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFVV1OzbUn0wTqbxIhO0PORGTgN+YNAFqiq39p2f9p/2X56/bfJ+0eTzny923d9M8VZoAKKKZNNFbQvNNIkUUalndzhVA6knsKAH0VUXVrF76KxW5RrmaE3EcY53R5A3DtjJFOvdRtNOEJu5liE8qwR5B+Z26Lx64oAs0UVBf31tpllNe3kqw28CGSSRuiqOpoAnopscizRrIjbkcBlI7g1Bp2pWmrWi3ljOs9u5ZVdc4JVip6+hBH4UAWaKKKACiqOs67p3h6z+2andLbQFxGGIJLMegAAJJ9hVq3njuoI7iFi0cqh0JBGQRkcHmgCSiiigAqnrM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vmBB5zXstfPvx50TVNQ8aQzWWmXtzH9jRS8Fuzrnc3GQOtIoxfh78Tte0JtK8OWX2RbJ7xVYvFuch3G7nPvX05XyR4Z8Na7F4k0mSTRdTREvIWZmtZAFAcZJOK+t6ACiiigAooooAKKKKACqp0uzOqDVDCPtiwm3EuTnyywYrjp1ANWqKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACggMCCAQeoNFFAGfrekf2zYfZkvLmxkV1kjntmw0bKcj2I9QeDVLRvDD6fqkurahqdxqmoPCLdZZUWNY4s7iqqoAGTgk9eBW7RQAgUAkgAE9T60tFFABRRRQAUUUUABooNFABRRRQBFcW0V3E0M8SSxtwyOMg/hXIar8KtDv3aS286xc9ojlPyNdfNdQ24zLKifU4qt/bNhnH2qP8AOpWMVGWk7P1M50oT+JXPNbr4N6ghJtdTtpF7CRCp/TNNtPg5qTuPteo2sSd/LDMf1xXqUd/azYCXETE9twqfI9a7I5nVkvdlf7jn+oUb7HPeG/A+l+Gl3wRme573EuCw9h6D6V0NLRXPObm+aTuzphCMFaKCgUUCpLCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooADRQaDQA13CAsSAB3Nc9qfiQ5MVn07yH+lQ+INUaeZrWJiI0PzY/iP8AhWLXy2aZvLmdGjpbdiHSSPM5eR2dj3Y5NNoor5xtt3YB0qeG/urfHlXEi47ZyKgoqoVJQd4uwG3a+KJ4sCeJZR6rwa3bHU7a/X9y/wAw6qeCK4fvTopHhcSRsVZeQRXrYXOq1J2qe8vxA9BoFZmjaqNQhIfAmT7wHf3rTFfX0a0K0FOD0YwooorUAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooADVbUrk2llLMOqjj61ZNY3iiQpYKg/jcD8ua5cbVdKhOa6IDliSxJJyTyTSUUV+eMQUUUUAFFFFAB3ooooAuaTcm1v4XzgFtre4NduK8+TO9cddwr0Bfuj6V9Vw9UbhOHRNAha4Txv8XNL8DaummXmn3lxI8KzB4du3BJGOT7V3dfOH7Qv/ACPMH/XjH/6E1fRjO8079oHQ9S1C1sY9J1JHuZUhVm2YBYgAnn3r1Ovjbwr/AMjRo/8A1+wf+hivsmgAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigANYfipSbSJuwf+lbhrO16D7RpswAyVAYfhXHmEHPDziuwHG0UUV+fCCiiigAooooAO9FHeigC1pkP2jUII8EjcCfoOa7kVzvhiyID3bjr8qfTua6IV9nkeHdOhzP7WowrA8VeGtF1SxvL2+0uzubmO1cLLLEGZQFJGCfet+qWt/8AIF1D/r2k/wDQTXtAeZfAzw3o2oeDIdQu9Ls57tLuQrPJEGddpGMH2r1qvN/gB/yT5P8Ar7m/pXpFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAAaRlDAgjINKaKGrgcRqlk1jeNGR8jfMh9RVOu31LTY9Rg8tvlYcqw6g1yF7YT2EhSZCPRuxr4jM8unQm5xXuv8AARXoooryQCiiigA71b03T5NRuBGowg5dvQVLpujXGoMGx5cXdz/QV1dnZxWUIiiXAHU9yfWvay3Kp1mp1FaP5gSQQpBEsUahVUYAqQUUCvsopJWQwqlrf/IF1D/r2k/9BNXapa3/AMgXUP8Ar2k/9BNMDhPgB/yT5P8Ar7m/pXpFeb/AD/knyf8AX3N/SvSKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAA0UGigAqOWGOdCkiB1PYipKKTSaswMS48L28hJhleL2PIqm3hS4H3biIj3Brp6K86plGFm7uP3Ac3F4Ucn97cgD/YX/ABrRtPD9lbEMUMjDu5z+ladFXSyzDUneMNfvAQKF4AwPalo70V3gFAooFABVLW/+QLqH/XtJ/wCgmrtUtb/5Auof9e0n/oJoA4T4Af8AJPk/6+5v6V6RXm/wA/5J8n/X3N/SvSKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAA0UGigApjuqKSzBQOpNQ319DYQGaZwqj8yfQVxGra3capIQSY4QeIwf514Gd8QYfLIe9rN7L/PsdeFwc67027nQ3vi20tmZIVadh3HC/nWc3jO63cW8IH1Nc7RX5rieL8yqz5oT5V2SR71PK6EVZq508XjRgQJrUEeqP/jWhbeKtPnOGd4T/ALY4/OuIorTDcZ5jSfvyUl5r/ImeVUJbaHpsNzDOoaKRHU91OakBB6GvMYppIX3ROyMO6nFb2leK5oWEd6PMQ/xjqP8AGvrct43w1eShiY8j77r/AIB5tfKqkFzQdzsaBUVvcR3MQlidXRuhB61KK+2jJSXNF3R5TVgqlrf/ACBdQ/69pP8A0E1dqlrf/IF1D/r2k/8AQTVAcJ8AP+SfJ/19zf0r0ivN/gB/yT5P+vub+lekUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUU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KKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACkJAGaWud8YeIDotiEhI+0z5Ef+yO7Vz4rEww1KVao9Ea0aMq01ThuyDxN4yh0km2tAs133B+7H9ff2rz291C61GYzXc7yufU8D2A7VAWZ2LMSzE5JPc0lfkea53Xx83zO0eiPu8BllLCx0V5dwooorxj0wooooAVXZGDIxVh0YHBFdf4Z8bzQyR2mptviJ2rOfvL9fUe9cfR2r0MvzKvgqinSl8ujOPF4KliYcs18z3FWDKCCCDThXMeAtSe+0cQyOS9s3l8916iunr9jwWKjiaEa8dpI/Pa9GVGpKnLdBVLW/+QLqH/XtJ/6Cau1S1v8A5Auof9e0n/oJrqMjhPgB/wAk+T/r7m/pXpFeb/AD/knyf9fc39K9IoAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAK8p8bXbXXiK4UsSsIEaj04yf1NerGvIvFsZi8SXwI+8+4fiBXyPGUpLBxS2ctfuZ7vD8U8S2+xk0UUV+YH2wUUUUAFFFFABRRRQI7n4Z523/plPz5ruq5D4dW/l6VNNj/AFs3X2AxXXiv2Ph6Djl1JPt+p+e5rJSxdRruFUtb/wCQLqH/AF7Sf+gmrtUtb/5Auof9e0n/AKCa9o884T4Af8k+T/r7m/pXpFeb/AD/AJJ8n/X3N/SvSKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACvPfiLpnl3UOooPlkHlv9R0/T+VehGqGsaZFqunzWkw+WQYB/unsa8vOMB9dwsqPXdeqOzAYn6tXjU6dfQ8boqe+sZtNu5LS4QrJGcex9x7VBX4zUpypycJqzR+iU5xnFSi7phRRRUFhRRRQAUnoOpPalrb8H6QdV1iMuhMFviRz2JHQfnXVgsLPE1o0YbtnPia8aFKVSXQ9F8O6f/ZujWtuRh1TLf7x5NadNXpThX7dRpKlTjTjslY/Npzc5OT3YV558R/ippvhG5m0K6sLyea4tCyyRbdo3blGckHtXodfOH7Qv/I8wf9eMf/oTVqSaXwk+Kmm+GtJs/DdxYXktxPeELLHt2DewAzk54+le+18beFf+Ro0f/r9g/wDQxX2TQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUGigDD8TeGYtft8rtiuYx+7kx+h9q8vvrC50y5a2u4mjkX16MPUeor2uqWp6PZ6rAYrqBZAeh7r9D2r5nO+HaeO/e0/dn+fqevl2bTwvuS1j+XoeNdaK6/VPh3dRMX06ZZ0/uSfKw/Hoa5660LVLJiJ7Cdcd1TcPzFfnmKybGYZ2qU367o+toZlh6yvGaKNFSC1nJwIJSfTYa1dM8Iatqbgi3aCLvJKNv5Dqa5qGAxFeXLTg2/Q2q4ujTXNOSRmWdnPqFzHbWyF5ZDgAfzr1nw/okWh2CW6YZz80j/wB5qi8P+G7TQoMRgyTN9+Vhyfp6Ctiv0vh/IFgY+1q61H+B8bmuaPFS5IaRX4hS0lKK+nPHCsfV/B3h7XroXWqaNZXs4UIJJogzBR2z+JrYooA52D4deEbWeOeHw5pkcsTB0dYACrA5BFdFRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABSEZpaKAGeWKcBgUtFKyAKSlopgFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQB/9k=" alt="Client palette sheet: four color blobs, blue, lime green, yellow and orange. Notes say: use this blue for logo, replace main blue, and replace secondary blue, purple, peach and magenta with the other three.">
+      <p class="small" style="margin-top:10px">Their notes on the sheet: "Use this blue for logo." "Replace main blue." "Replace secondary blue, purple, peach, and magenta."</p>
+    </div>
+    <div class="card">
+      <h3>From Elizabeth's email (Dec 23)</h3>
+      <p class="quote">"We really want to get the color palette right because it will be used throughout our digital presence. I have attached a color palette we both really enjoy that also matches the colors in our waiting area."</p>
+      <p class="small">Context: back in November they asked to drop the bright red, dark green and "muddy" yellow. This set brings in a lime green and a bright yellow, so these are clearly the greens and yellows they do like. Worth matching these closely rather than toning them down.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>What it replaces on the site today</h3>
+    <div class="tw">
+    <table>
+      <tr><th>Current color (in your Dec 6 style guide)</th><th>Where it shows</th><th>Client says</th></tr>
+      <tr><td><b>Primary blue</b></td><td>Header, buttons, headings, links, hero gradient</td><td>Replace with the new blue</td></tr>
+      <tr><td><b>Pthalo blue + sky</b> (secondary blue)</td><td>Card backgrounds, icon tiles</td><td rowspan="4">Replace with green, yellow and orange</td></tr>
+      <tr><td><b>Periwinkle</b> (purple)</td><td>Service and team card backgrounds</td></tr>
+      <tr><td><span class="dot" style="background:#FFD4BE"></span><b>Peach</b> #FFD4BE</td><td>Trust band, "Let's get started" bands, General Apply band</td></tr>
+      <tr><td><span class="dot" style="background:#CD0CAA"></span><b>Fuchsia + rose</b> (magenta)</td><td>Accent notes, rose cards, fuchsia icon tiles</td></tr>
+      <tr><td><span class="dot" style="background:#FFD89D"></span><b>Light orange</b> #FFD89D + <span class="dot" style="background:#C76F04"></span><b>orange</b> #C76F04</td><td>Card + tile pair, Services hero notes</td><td>Not mentioned. Probably folds into the new orange</td></tr>
+      <tr><td><b>Parchment</b> background, text colors</td><td>Page backgrounds, body text</td><td>Not mentioned. Assume they stay unless you see a reason</td></tr>
+    </table>
+    </div>
+    <p class="small" style="margin-top:10px">How the site is built: every color is a named role, and cards use a light tint with a matching strong color for the icon tile (periwinkle card with a primary tile, sky with pthalo, and so on). If the new palette maps onto the same roles, the rebuild is mostly a value swap. New roles are fine, they just take longer to build.</p>
+  </div>
+
+  <div class="skip" style="margin-bottom:14px"><strong>Reminder:</strong> please check the new palette for WCAG 2.1 AA as you build it out. Bright colors like these may need deeper shades for text, buttons and anything white on top.</div>
+
+  <div class="need">
+    <h3>What I need from you</h3>
+    <ul>
+      <li>Your feedback on the palette and whether it works across the site.</li>
+      <li>Then update the design in the Figma file. I'll pull the values from there.</li>
+    </ul>
+  </div>
+  <div class="skip"><strong>Not changing:</strong> layout, sections, type, photos, the staff-line artwork. Header and footer structure stay; only their colors change.</div>
+</section>
+
+<section id="logo">
+  <div class="sh"><h2>2. Logo in the new blue</h2><span class="tag t-must">Top priority</span></div>
+  <p class="lede">Their palette sheet says "Use this blue for logo." The logo shows in the site header, the footer, the form emails and favicon, and later on print and social.</p>
+  <div class="two">
+    <div class="card">
+      <h3>Where the logo is used</h3>
+      <ul>
+        <li>Site header and footer</li>
+        <li>Notification emails from the forms</li>
+        <li>Favicon / browser tab icon</li>
+        <li>Social profile picture and banners (later)</li>
+        <li>Brochure and business cards (later)</li>
+      </ul>
+    </div>
+    <div class="need" style="margin:0">
+      <h3>What I need from you</h3>
+      <ul>
+        <li>The logo recolored to the new blue: SVG plus PNG.</li>
+        <li>A white or one-color version for dark backgrounds, if it's used anywhere on blue.</li>
+        <li>Your call on whether the blue needs a slight adjustment to hold up at small sizes.</li>
+      </ul>
+      <p style="margin:10px 0 0;font-size:14.5px"><strong>I know this is additional scope.</strong> Let me know roughly how much time it will take and I can quote the client.</p>
+    </div>
+  </div>
+</section>
+
+<section id="notes">
+  <div class="sh"><h2>3. Remove the music notes</h2><span class="tag t-should">Next</span></div>
+  <p class="lede">The client wants the floating music notes around the photos taken out. The staff lines stay.</p>
+  <div class="two">
+    <div class="card">
+      <h3>From Elizabeth's email</h3>
+      <p class="quote" style="margin:0">"After thinking about it, we also thought the music notes around the pictures could be omitted completely. The musical staffs around the website give enough of a clue that we are a music-based practice."</p>
+    </div>
+    <div class="need" style="margin:0">
+      <h3>What I'd like from you</h3>
+      <ul>
+        <li>Your opinion and feedback on removing them. Does the design still hold up without the notes, or does anything feel empty?</li>
+        <li>Anything you'd adjust to balance it out, if needed.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="icons">
+  <div class="sh"><h2>4. Representational icons</h2><span class="tag t-should">Next</span></div>
+  <p class="lede">From Elizabeth: "Could we see what representational icons would look like in place of the music notes on the lists?" Most likely that's the icon tiles on the Services and Careers Benefits cards, which are white music symbols today. I'm confirming "lists" with her, since it could also mean bulleted lists.</p>
+  <div class="card" style="background:var(--accbg);border-color:transparent">
+    <h3>Some history here</h3>
+    <p style="margin:0">Your original Direction 2 homepage had icons in these spots. Back in September the client asked us to swap them for music notes, which is how we ended up with the music-symbol tiles. Now they want to see representational icons again. If any of your Direction 2 icons still fit, they could be a starting point.</p>
+  </div>
+  <div class="two">
+    <div class="card">
+      <h3>Service icons (6)</h3>
+      <div class="icons">
+        <div><strong>Individual music therapy</strong><span>e.g. one person</span></div>
+        <div><strong>Group music therapy</strong><span>e.g. a few people</span></div>
+        <div><strong>Home programs</strong><span>e.g. a house</span></div>
+        <div><strong>Community presentations</strong><span>e.g. a presenter</span></div>
+        <div><strong>Program development</strong><span>e.g. a clipboard or plan</span></div>
+        <div><strong>Internship / student</strong><span>e.g. a graduation cap</span></div>
+      </div>
+      <p class="small" style="margin-top:10px">Ideas only. Your call on the metaphors.</p>
+    </div>
+    <div class="card">
+      <h3>Benefit icons (Careers)</h3>
+      <p>The Careers Benefits cards reuse the service icons today. With real icons, each benefit needs its own.</p>
+      <p class="small" style="margin-top:12px">They show on the colored tiles at 98px (Home) and 64px (Services, Careers).</p>
+    </div>
+  </div>
+  <div class="need">
+    <h3>What I need from you</h3>
+    <ul>
+      <li>Your feedback on representational icons here.</li>
+      <li>If they work, design the set in the Figma file and I'll grab them from there.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="print">
+  <div class="sh"><h2>5. Print + social</h2><span class="tag t-nice">Later</span></div>
+  <p class="lede">The new palette is for their whole digital presence, so it will carry over to social and print. But Richelle has said we weren't on the same page for the print materials, and there's a call coming up with her to sort that out. So nothing here starts until after that call.</p>
+  <div class="two">
+    <div class="card">
+      <h3>Affected</h3>
+      <ul>
+        <li>Social banners (4 options in the Drive) and the brighter blue profile picture, now in the old palette</li>
+        <li>Brochure reset (separate call with Richelle still to come)</li>
+        <li>Business cards</li>
+      </ul>
+    </div>
+    <div class="skip"><strong>For now:</strong> nothing to design. Hold all print and social work until after the call with Richelle. Just build the palette so it works in print as well as on screen.</div>
+  </div>
+</section>
+
+<section id="handback">
+  <div class="sh"><h2>To settle when we meet</h2></div>
+  <div class="card">
+    <ol style="margin:0;padding-left:22px">
+      <li><strong>Your read on the palette.</strong> Does it hold up as a full system, and where does each color go?</li>
+      <li><strong>Your feedback on removing the music notes.</strong></li>
+      <li><strong>Which pieces you're taking,</strong> and rough hours for each.</li>
+      <li><strong>Timing</strong> for the Figma update.</li>
+    </ol>
+    <p style="margin:14px 0 0;color:var(--soft)">Once the Figma file is updated, I'll make the changes across the site on the preview link so you can check it against your design.</p>
+  </div>
+</section>
+
+</div>
+</div>
+
+<script>
+{
+const items=[
+ {id:'palette',t:'New color palette',d:'Four client colors into a full, accessible system.',p:'must',pl:'Top priority',s:'Largest piece'},
+ {id:'logo',t:'Logo in the new blue',d:'Recolor + file set. Additional scope.',p:'must',pl:'Top priority',s:'Small'},
+ {id:'notes',t:'Remove the music notes',d:'Client wants them gone. Your feedback.',p:'should',pl:'Next',s:'Small'},
+ {id:'icons',t:'Representational icons',d:'6 service icons + Careers benefit icons.',p:'should',pl:'Next',s:'Medium'},
+ {id:'print',t:'Print + social',d:'On hold until the call with Richelle. Palette carries over.',p:'nice',pl:'Later',s:'Not now'}
+];
+document.getElementById('prio').innerHTML=items.map((x,i)=>`<a href="#${x.id}"><span class="n">${i+1}</span><span><span class="ti">${x.t}</span><br><span class="de">${x.d}</span></span><span class="sz"><span class="tag t-${x.p}">${x.pl}</span>${x.s}</span></a>`).join('');
+}
+</script>
+</body>
+</html>
